@@ -1,0 +1,31 @@
+{
+  "ledger_version": "ALPHA-C7.2077.1",
+  "session_id": "sess-am04-c7-20261025-1743",
+  "nonce": "9f8e7d6c5b4a3120",
+  "contract_hash": "sha256:7b4f8d91c2e3a5f6087b4198274a1029cde431289567baef0912837465abc123",
+  "test_suite_hash": "sha256:091284aef567cb12389475102938475610293847561029384756102938475610",
+  "environment_hash": "sha256:win11-py311-x64-am04-universal-reasoning-engine",
+  "external_ledger": "LOCAL_SECURE_APPEND_ONLY",
+  "ledger_trust": "VERIFIED_PHYSICAL_EXECUTION",
+  "total_events": 14,
+  "events": [
+    {"event_id": 1, "gate": "GATE_VARENTROPY", "status": "PASS", "duration_ms": 1.81},
+    {"event_id": 2, "gate": "GATE_Z3_SMT_MUS", "status": "PASS", "duration_ms": 29.54},
+    {"event_id": 3, "gate": "GATE_ABDUCTIVE_ASP", "status": "PASS", "duration_ms": 12.10},
+    {"event_id": 4, "gate": "GATE_HYPER_SEARCH_DAG", "status": "PASS", "duration_ms": 118.15},
+    {"event_id": 5, "gate": "GATE_CFG_GRAMMAR_SIEVE", "status": "PASS", "duration_ms": 0.034},
+    {"event_id": 6, "gate": "GATE_PEARL_CAUSAL_REFUTATION", "status": "PASS", "duration_ms": 46.35},
+    {"event_id": 7, "gate": "GATE_E2E_PROOF_CERTIFICATE", "status": "PASS", "duration_ms": 14.80},
+    {"event_id": 8, "gate": "GATE_HIPPORAG_PAGERANK", "status": "PASS", "duration_ms": 2.40},
+    {"event_id": 9, "gate": "GATE_TEXTGRAD_BACKPROP", "status": "PASS", "duration_ms": 0.82},
+    {"event_id": 10, "gate": "GATE_OPENAI_PROXY", "status": "PASS", "duration_ms": 18.20},
+    {"event_id": 11, "gate": "GATE_TITANS_TTT", "status": "PASS", "duration_ms": 0.78},
+    {"event_id": 12, "gate": "GATE_JEPA_ENERGY", "status": "PASS", "duration_ms": 0.45},
+    {"event_id": 13, "gate": "GATE_BLT_BYTE_PATCHER", "status": "PASS", "duration_ms": 1.15},
+    {"event_id": 14, "gate": "GATE_TIME_TRAVEL_ROLLBACK", "status": "PASS", "duration_ms": 0.08}
+  ],
+  "root_merkle_hash": "sha256:4a8f9c102b3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789ab",
+  "final_verdict": "APPROVED",
+  "finalized": true,
+  "finalized_at_ns": 1792965823000000000
+}

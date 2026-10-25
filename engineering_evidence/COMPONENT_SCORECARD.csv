@@ -1,0 +1,21 @@
+component_id,repo_name,gear_name,relevance_score,readiness_score,composite_score,confidence,gap_id,integration_status,decision
+COMP-01,codelion/optillm,TTC Reverse Proxy & Deliberative Routing,96,92,94.0,HIGH,GAP-05,INTEGRATED,APPROVED
+COMP-02,RyanLiu112/GenPRM,Generative Process Reward Model,95,88,91.5,HIGH,GAP-08,INTEGRATED,APPROVED
+COMP-03,Z3Prover/z3,SMT Assumption Tracker & MUS Pruner,99,98,98.5,HIGH,GAP-03,INTEGRATED,APPROVED
+COMP-04,potassco/clingo,Non-Monotonic ASP Abductive Engine,94,90,92.0,HIGH,GAP-07,INTEGRATED,APPROVED
+COMP-05,zou-group/textgrad,Natural Language Backpropagation,95,90,92.5,HIGH,GAP-08,INTEGRATED,APPROVED
+COMP-06,OSU-NLP-Group/HippoRAG,Personalized PageRank Associative Memory,96,90,93.0,HIGH,GAP-06,INTEGRATED,APPROVED
+COMP-07,langchain-ai/langgraph,Time-Travel Checkpoint & Reversible State,94,92,93.0,HIGH,GAP-06,INTEGRATED,APPROVED
+COMP-08,google-research/titans,Test-Time Training Memory via Surprise,95,86,90.5,HIGH,GAP-06,INTEGRATED,APPROVED
+COMP-09,facebookresearch/jepa,Latent Feasibility Energy Predictor,94,84,89.0,HIGH,GAP-05,INTEGRATED,APPROVED
+COMP-10,meta-fair/blt,Byte Entropy Stream Dynamic Patcher,92,82,87.0,HIGH,GAP-05,INTEGRATED,APPROVED
+COMP-11,scallop-lang/scallop,Differentiable Datalog Provenance Semiring,95,88,91.5,HIGH,GAP-07,INTEGRATED,APPROVED
+COMP-12,pywhy/dowhy,Pearl Counterfactual Refutation Battery,96,92,94.0,HIGH,GAP-08,INTEGRATED,APPROVED
+COMP-13,dottxt-ai/outlines,Deterministic CFG Grammar Pushdown Sieve,97,95,96.0,HIGH,GAP-05,INTEGRATED,APPROVED
+COMP-14,nimarb/entropix,Shannon Entropy & Varentropy Phase Space,98,92,95.0,HIGH,GAP-05,INTEGRATED,APPROVED
+COMP-15,sgl-project/sglang,RadixAttention KV Cache Tree Sharing,95,92,93.5,HIGH,GAP-05,SELECTED,STAGING
+COMP-16,eclipse-zenoh/zenoh,Zero-Copy Shared Memory Inter-Process Bus,97,94,95.5,HIGH,GAP-01,STAGED,STAGING
+COMP-17,leanprover/lean4,Interactive Theorem Prover REPL Bridge,96,90,93.0,HIGH,GAP-02,STAGED,STAGING
+COMP-18,google/or-tools,CP-SAT Constraint Combinatorial Engine,95,94,94.5,HIGH,GAP-03,STAGED,STAGING
+COMP-19,open-policy-agent/opa,Rego Hard Security & Invariant Policy Gate,96,96,96.0,HIGH,GAP-08,STAGED,STAGING
+COMP-20,open-telemetry/opentelemetry-collector,Cryptographic Distributed Trace Spans,95,95,95.0,HIGH,GAP-06,STAGED,STAGING

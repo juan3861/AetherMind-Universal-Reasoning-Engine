@@ -1,0 +1,101 @@
+id,repo_name,url,category,license,maintenance,relevance_score,readiness_score,confidence,gap_addressed,decision,decision_reason
+1,codelion/optillm,https://github.com/codelion/optillm,Test-Time Compute,Apache-2.0,ACTIVE,96,92,HIGH,TTC Proxy & Routing,INTEGRATED,Reverse proxy pattern absorbed in proxy/meta_cortex_proxy.py
+2,IINemo/thinkbooster,https://github.com/IINemo/thinkbooster,Reasoning Debugger,MIT,ACTIVE,84,78,HIGH,Reasoning Visualizer,STAGED,Useful for trajectory visual inspection in web UI
+3,RyanLiu112/GenPRM,https://github.com/RyanLiu112/GenPRM,Process Reward Model,MIT,ACTIVE,95,88,HIGH,Step-Level Verification,INTEGRATED,Relative progress and generative PRM in verifier/gen_prm.py
+4,Z3Prover/z3,https://github.com/Z3Prover/z3,SMT Theorem Prover,MIT,ACTIVE,99,98,HIGH,Formal Deduction,INTEGRATED,Core solver engine in solvers/unsat_core_engine.py
+5,cvc5/cvc5,https://github.com/cvc5/cvc5,SMT Theorem Prover,GPLv3,ACTIVE,90,85,HIGH,SyGuS & Quantifiers,STAGED,Secondary SMT prover candidate
+6,potassco/clingo,https://github.com/potassco/clingo,Answer Set Programming,MIT,ACTIVE,94,90,HIGH,Non-monotonic Abduction,INTEGRATED,ASP abductive pattern in solvers/abductive_asp.py
+7,zou-group/textgrad,https://github.com/zou-group/textgrad,Optimization,MIT,ACTIVE,95,90,HIGH,Textual Backpropagation,INTEGRATED,TextGrad engine in optimization/textual_backprop.py
+8,zou-group/metatextgrad,https://github.com/zou-group/metatextgrad,Optimization,MIT,ACTIVE,88,80,HIGH,Prompt Optimization,STAGED,Iterative system prompt evolution
+9,stanfordnlp/dspy,https://github.com/stanfordnlp/dspy,Optimization,MIT,ACTIVE,92,89,HIGH,Declarative Prompt Compiler,STAGED,MIPROv2 prompt compilation
+10,sgl-project/sglang,https://github.com/sgl-project/sglang,Inference Engine,Apache-2.0,ACTIVE,95,92,HIGH,RadixAttention KV Tree,SELECTED,Prefix caching for parallel branching
+11,OSU-NLP-Group/HippoRAG,https://github.com/OSU-NLP-Group/HippoRAG,Associative Memory,GPLv3,ACTIVE,96,90,HIGH,Multi-Hop Knowledge Graph,INTEGRATED,Personalized PageRank in memory/hippocampal_graph.py
+12,XMUDeepLIT/MemGraphRAG,https://github.com/XMUDeepLIT/MemGraphRAG,Graph Memory,MIT,ACTIVE,86,80,MEDIUM,Dynamic Graph Memory,RESERVE,Dual-level graph memory reference
+13,ycygit/GraphRAG-R1,https://github.com/ycygit/GraphRAG-R1,Graph Reasoning,MIT,ACTIVE,85,79,MEDIUM,R1 Graph Reasoning,RESERVE,Graph-based reasoning tree
+14,letta-ai/letta,https://github.com/letta-ai/letta,OS Memory,Apache-2.0,ACTIVE,92,86,HIGH,Git Context Repositories,STAGED,Versioned memory commit model
+15,ANative-Lab/EvoAgentX,https://github.com/ANative-Lab/EvoAgentX,Auto-Evolution,MIT,ACTIVE,89,80,HIGH,Topology Evolution,STAGED,Evolutionary workflow mutation
+16,langchain-ai/langgraph,https://github.com/langchain-ai/langgraph,State Machine,MIT,ACTIVE,94,92,HIGH,Time-Travel State Machine,INTEGRATED,Reversible checkpoint in search/time_travel_checkpoint.py
+17,facebookresearch/coconut,https://github.com/facebookresearch/coconut,Latent Reasoning,MIT,ACTIVE,96,85,HIGH,Continuous Latent CoT,STAGED,Continuous hidden state recirculation
+18,google-research/titans,https://github.com/google-research/google-research,Test-Time Training,Apache-2.0,ACTIVE,95,86,HIGH,Surprise-Based Memory,INTEGRATED,Fast-weights memory in learning/ttt_titans_memory.py
+19,meta-fair/blt,https://github.com/facebookresearch/blt,Tokenizer-Free,MIT,ACTIVE,92,82,HIGH,Byte Entropy Patching,INTEGRATED,Dynamic byte segmentation in latent/blt_entropy_patcher.py
+20,facebookresearch/jepa,https://github.com/facebookresearch/jepa,World Model,CC-BY-NC-4.0,ACTIVE,94,84,HIGH,Energy-Based Latent Feasibility,INTEGRATED,Latent energy predictor in latent/jepa_latent_predictor.py
+21,scallop-lang/scallop,https://github.com/scallop-lang/scallop,Neuro-Symbolic,Apache-2.0,ACTIVE,95,88,HIGH,Differentiable Datalog,INTEGRATED,Provenance semiring in solvers/differentiable_provenance.py
+22,ML-KULeuven/deepproblog,https://github.com/ML-KULeuven/deepproblog,Neuro-Symbolic,Apache-2.0,ACTIVE,88,80,HIGH,Probabilistic Logic,RESERVE,Prolog deep integration reference
+23,pywhy/dowhy,https://github.com/pywhy/dowhy,Causal Inference,MIT,ACTIVE,96,92,HIGH,Pearl Causal Refutation,INTEGRATED,Causal refutation battery in causal/pearl_refutation.py
+24,pywhy/causal-learn,https://github.com/pywhy/causal-learn,Causal Discovery,MIT,ACTIVE,90,86,HIGH,Causal DAG Discovery,STAGED,Automated observational causal discovery
+25,dottxt-ai/outlines,https://github.com/dottxt-ai/outlines,Grammar Decoding,Apache-2.0,ACTIVE,97,95,HIGH,FSM Grammar Constrained,INTEGRATED,Pushdown grammar sieve in grammar/cfg_sieve.py
+26,guidance-ai/guidance,https://github.com/guidance-ai/guidance,Grammar Decoding,MIT,ACTIVE,89,88,HIGH,CFG Intercalation,RESERVE,Alternative CFG generator
+27,guidance-ai/llguidance,https://github.com/guidance-ai/llguidance,Grammar Masking,MIT,ACTIVE,94,92,HIGH,Sub-15us Logit Bitmask,STAGED,C++ grammar bitmask engine
+28,mlc-ai/xgrammar,https://github.com/mlc-ai/xgrammar,Grammar Masking,Apache-2.0,ACTIVE,93,91,HIGH,Grammar Mask Compiler,STAGED,Fast token masking library
+29,vllm-project/vllm,https://github.com/vllm-project/vllm,Inference Engine,Apache-2.0,ACTIVE,91,95,HIGH,PagedAttention Memory,RESERVE,Local serving engine benchmark
+30,SafeAILab/EAGLE,https://github.com/SafeAILab/EAGLE,Speculative Decoding,Apache-2.0,ACTIVE,90,85,HIGH,Feature-Level Speculation,STAGED,Draft-free speculative acceleration
+31,FasterDecoding/Medusa,https://github.com/FasterDecoding/Medusa,Speculative Decoding,Apache-2.0,ACTIVE,86,84,HIGH,Multi-Head Speculation,RESERVE,Multi-token head draft
+32,NVlabs/kvpress,https://github.com/NVlabs/kvpress,KV Cache Pruning,Apache-2.0,ACTIVE,89,84,HIGH,Attention Sink Sieve,STAGED,Long-context KV compression
+33,mit-han-lab/quest,https://github.com/mit-han-lab/quest,KV Sparsity,MIT,ACTIVE,90,82,HIGH,Bounding-Box KV Sparsity,STAGED,80% bus traffic reduction
+34,aporia-ai/prompt-lookup-decoding,https://github.com/aporia-ai/prompt-lookup-decoding,Speculative Decoding,Apache-2.0,ACTIVE,88,90,HIGH,Zero-VRAM CPU Speculation,INTEGRATED,Prompt lookup speculation logic
+35,nimarb/entropix,https://github.com/nimarb/entropix,Thermodynamic Sampling,Apache-2.0,ACTIVE,98,92,HIGH,Shannon & Varentropy,INTEGRATED,Phase space navigator in thermodynamics/varentropy.py
+36,Kalomaze/MinP,https://github.com/Kalomaze/MinP,Sampling,MIT,ACTIVE,85,90,HIGH,Dynamic Truncation,STAGED,Min-p probability truncation
+37,epfl-dlab/typical-sampling,https://github.com/epfl-dlab/typical-sampling,Sampling,MIT,ACTIVE,82,85,HIGH,Information Typicality,RESERVE,Typicality-guided decoding
+38,Scalable-Reasoning/ToT,https://github.com/princeton-nlp/tree-of-thought-llm,Search,MIT,ACTIVE,92,88,HIGH,Tree of Thoughts,INTEGRATED,DAG search in search/hyper_search.py
+39,spcl/graph-of-thoughts,https://github.com/spcl/graph-of-thoughts,Search,Apache-2.0,ACTIVE,91,85,HIGH,Graph of Thoughts,STAGED,Recombination of independent thought nodes
+40,microsoft/AoT,https://github.com/microsoft/Algorithm-of-Thoughts,Search,MIT,ACTIVE,88,80,HIGH,Algorithmic Single-Context,RESERVE,In-context DFS/BFS
+41,noahshinn/reflexion,https://github.com/noahshinn/reflexion,Self-Reflection,MIT,ACTIVE,90,86,HIGH,Episodic Self-Correction,STAGED,Actor-critic memory of past failures
+42,amanmadaan/self-refine,https://github.com/madaan/self-refine,Self-Correction,MIT,ACTIVE,87,84,HIGH,Iterative Refinement,RESERVE,Multi-turn self-criticism
+43,hwchase17/chain-of-verification,https://github.com/hwchase17/chain-of-verification,Verification,MIT,ACTIVE,86,80,HIGH,Chain of Verification,RESERVE,Fact-checking query generator
+44,google-research/least-to-most,https://github.com/google-research/least-to-most-prompting,Decomposition,Apache-2.0,ACTIVE,84,82,HIGH,Bottom-Up Decomposition,RESERVE,Subproblem sequencing
+45,Edward-Sun/Skeleton-of-Thought,https://github.com/Edward-Sun/Skeleton-of-Thought,Parallelism,MIT,ACTIVE,83,80,HIGH,Skeleton Parallel Decoding,RESERVE,Parallel branch filling
+46,agiresearch/AI-Plan,https://github.com/agiresearch/AI-Plan,Planning,MIT,ACTIVE,85,78,HIGH,Plan-and-Solve,RESERVE,Decoupled execution tracking
+47,leanprover/lean4,https://github.com/leanprover/lean4,Formal Theorem Proving,Apache-2.0,ACTIVE,96,90,HIGH,Dependent Type Math Prover,STAGED,Lean 4 REPL verification bridge
+48,mrc-ide/isabelle-mirror,https://github.com/mrc-ide/isabelle-mirror,Formal Theorem Proving,BSD-3,ACTIVE,89,80,HIGH,Higher-Order Logic Prover,RESERVE,Sledgehammer multi-solver tatic
+49,coq/coq,https://github.com/coq/coq,Formal Verification,LGPL-2.1,ACTIVE,88,78,HIGH,Calculus of Constructions,RESERVE,Formal hardware/software verification
+50,vampire/vampire,https://github.com/vprover/vampire,First-Order Prover,BSD-3,ACTIVE,91,82,HIGH,Superposition Calculus,STAGED,Fast first-order theorem prover
+51,eprover/eprover,https://github.com/eprover/eprover,Equational Logic,GPLv2,ACTIVE,87,79,HIGH,Equational Theorem Prover,RESERVE,Symbolic term rewriting
+52,arminbiere/cadical,https://github.com/arminbiere/cadical,SAT Solver,MIT,ACTIVE,92,88,HIGH,CDCL SAT Solving,STAGED,Million-clause boolean satisfiability
+53,arminbiere/kissat,https://github.com/arminbiere/kissat,SAT Solver,MIT,ACTIVE,93,89,HIGH,Championship SAT Solver,STAGED,High-performance boolean engine
+54,MiniZinc/MiniZincIDE,https://github.com/MiniZinc/MiniZincIDE,Constraint Modeling,MPL-2.0,ACTIVE,86,84,HIGH,Constraint Language,RESERVE,Universal constraint abstraction
+55,google/or-tools,https://github.com/google/or-tools,Combinatorial Solver,Apache-2.0,ACTIVE,95,94,HIGH,CP-SAT Constraint Engine,STAGED,Resource and scheduling inference
+56,dafny-lang/dafny,https://github.com/dafny-lang/dafny,Formal Verification,MIT,ACTIVE,89,82,HIGH,Proof-Carrying Code,RESERVE,Invariants & pre/post conditions
+57,tlaplus/tlaplus,https://github.com/tlaplus/tlaplus,Model Checker,MIT,ACTIVE,88,80,HIGH,Concurrent Logic Check,RESERVE,State-space deadlock verification
+58,metamath/metamath-exe,https://github.com/metamath/metamath-exe,Formal Prover,GPLv2,ACTIVE,84,82,HIGH,Minimal Proof Verifier,RESERVE,Sub-500 line C verifier
+59,pykeen/pykeen,https://github.com/pykeen/pykeen,Knowledge Graph,MIT,ACTIVE,87,85,HIGH,Relational Embeddings,RESERVE,TransE / RotatE link prediction
+60,logictensornetworks/logictensornetworks,https://github.com/logictensornetworks/logictensornetworks,Neuro-Symbolic,Apache-2.0,ACTIVE,89,80,HIGH,Real Logic Semantics,STAGED,Fuzzy continuous logic operators
+61,aibasel/downward,https://github.com/aibasel/downward,Classical Planning,GPLv3,ACTIVE,88,82,HIGH,Fast Downward PDDL,RESERVE,Heuristic search planning
+62,aiplan4eu/unified-planning,https://github.com/aiplan4eu/unified-planning,Planning,Apache-2.0,ACTIVE,90,84,HIGH,Unified Planning Interface,STAGED,Multi-backend planning engine
+63,azreasoners/pyreason,https://github.com/azreasoners/pyreason,Temporal Logic,BSD-3,ACTIVE,86,80,HIGH,Annotated Temporal Logic,RESERVE,Dynamic belief change over time
+64,wcohen/TensorLog,https://github.com/wcohen/TensorLog,Differentiable Logic,Apache-2.0,ACTIVE,85,76,HIGH,GPU Matrix Datalog,RESERVE,Matrix compiled deduction
+65,krr-upb/neurasp,https://github.com/krr-upb/neurasp,Neural ASP,MIT,ACTIVE,89,78,HIGH,Neural Answer Set Programming,STAGED,Hybrid perception-logic fusion
+66,locuslab/SATNet,https://github.com/locuslab/SATNet,Differentiable SAT,MIT,ACTIVE,87,76,HIGH,Differentiable MAX-SAT,RESERVE,End-to-end constraint learning
+67,borglab/gtsam,https://github.com/borglab/gtsam,Factor Graphs,BSD-3,ACTIVE,91,88,HIGH,Factor Graph State Estimation,STAGED,Probabilistic state belief update
+68,danijar/dreamerv3,https://github.com/danijar/dreamerv3,World Model,MIT,ACTIVE,93,80,HIGH,Latent Imagination World Model,STAGED,Continuous visual/physical simulation
+69,nicklashansen/tdmpc2,https://github.com/nicklashansen/tdmpc2,Model-Based Control,MIT,ACTIVE,90,79,HIGH,Model Predictive Latent Control,RESERVE,Temporal difference trajectory rollout
+70,google-deepmind/mujoco,https://github.com/google-deepmind/mujoco,Physics Engine,Apache-2.0,ACTIVE,89,92,HIGH,Physics Feasibility Simulation,RESERVE,Physical constraint verification
+71,pyro-ppl/pyro,https://github.com/pyro-ppl/pyro,Probabilistic Programming,Apache-2.0,ACTIVE,88,86,HIGH,Deep Probabilistic Model,RESERVE,Bayesian belief networks
+72,pyro-ppl/numpyro,https://github.com/pyro-ppl/numpyro,Probabilistic Programming,Apache-2.0,ACTIVE,90,88,HIGH,JAX Accelerated MCMC,STAGED,Fast Bayesian posterior inference
+73,pymc-devs/pymc,https://github.com/pymc-devs/pymc,Probabilistic Programming,Apache-2.0,ACTIVE,89,90,HIGH,Bayesian Statistical Modeling,RESERVE,Epistemic uncertainty calibration
+74,microsoft/EconML,https://github.com/microsoft/EconML,Causal Inference,BSD-3,ACTIVE,87,84,HIGH,Heterogeneous Treatment Effect,RESERVE,Quantitative decision impact
+75,mem0ai/mem0,https://github.com/mem0ai/mem0,Memory Engine,Apache-2.0,ACTIVE,92,88,HIGH,Episodic Fact Extraction,STAGED,Long-term preference memory
+76,microsoft/graphrag,https://github.com/microsoft/graphrag,Graph RAG,MIT,ACTIVE,94,88,HIGH,Hierarchical Community Graph,STAGED,Holistic multi-document reasoning
+77,HKUDS/LightRAG,https://github.com/HKUDS/LightRAG,Graph RAG,MIT,ACTIVE,93,89,HIGH,Dual-Level Fast Retrieval,STAGED,Low-cost high-speed graph RAG
+78,qdrant/qdrant,https://github.com/qdrant/qdrant,Vector Database,Apache-2.0,ACTIVE,95,95,HIGH,Vector + Payload Filters,STAGED,High-speed episodic vector storage
+79,apache/age,https://github.com/apache/age,Graph Engine,Apache-2.0,ACTIVE,91,86,HIGH,OpenCypher on PostgreSQL,STAGED,ACID relational graph database
+80,neo4j/neo4j,https://github.com/neo4j/neo4j,Graph Database,GPLv3,ACTIVE,88,90,HIGH,Graph Data Science (GDS),RESERVE,PageRank and centrality analytics
+81,FlagOpen/FlagEmbedding,https://github.com/FlagOpen/FlagEmbedding,Reranking,MIT,ACTIVE,94,92,HIGH,BGE Deep Cross-Encoder,STAGED,Contextual evidence reranker
+82,stanford-nlp/py-trec-eval,https://github.com/cvangysel/pytrec_eval,IR Evaluation,MIT,ACTIVE,81,80,HIGH,Information Retrieval Metric,RESERVE,Precision/recall scoring
+83,open-policy-agent/opa,https://github.com/open-policy-agent/opa,Policy Engine,Apache-2.0,ACTIVE,96,96,HIGH,Rego Policy Gate,STAGED,Hard policy enforcement gate
+84,open-telemetry/opentelemetry-collector,https://github.com/open-telemetry/opentelemetry-collector,Observability,Apache-2.0,ACTIVE,95,95,HIGH,Distributed Trace Causality,STAGED,End-to-end trace correlation IDs
+85,UKGovernmentBEIS/inspect_ai,https://github.com/UKGovernmentBEIS/inspect_ai,Evaluation,MIT,ACTIVE,92,86,HIGH,AI Safety & Capability Eval,STAGED,Reproducible reasoning benchmarks
+86,promptfoo/promptfoo,https://github.com/promptfoo/promptfoo,Evaluation,MIT,ACTIVE,93,92,HIGH,Adversarial Red-Teaming,STAGED,Assertion and regression suite
+87,NVIDIA/garak,https://github.com/NVIDIA/garak,Vulnerability Scanner,Apache-2.0,ACTIVE,91,88,HIGH,LLM Security Scanner,STAGED,Adversarial prompt injection sieve
+88,confident-ai/deepeval,https://github.com/confident-ai/deepeval,Evaluation,Apache-2.0,ACTIVE,89,86,HIGH,Unit Testing for Reasoning,RESERVE,Hallucination and coherence metric
+89,explodinggradients/ragas,https://github.com/explodinggradients/ragas,Evaluation,Apache-2.0,ACTIVE,88,85,HIGH,Faithfulness & Relevance,RESERVE,Contextual ground truth testing
+90,diffblue/cbmc,https://github.com/diffblue/cbmc,Model Checking,BSD-4,ACTIVE,87,80,HIGH,Bounded Model Checker,RESERVE,Buffer and integer overflow proofs
+91,stanfordnlp/stanza,https://github.com/stanfordnlp/stanza,NLP,Apache-2.0,ACTIVE,82,88,HIGH,Syntactic Dependency Parsing,RESERVE,Linguistic tree parsing
+92,nltk/nltk,https://github.com/nltk/nltk,NLP,Apache-2.0,ACTIVE,80,92,HIGH,Grammar & Morphology,RESERVE,Baseline lexical utilities
+93,spacy/spacy,https://github.com/explosion/spaCy,NLP,MIT,ACTIVE,83,92,HIGH,Industrial Entity Extraction,RESERVE,High-speed Named Entity Recognition
+94,facebookresearch/fairseq,https://github.com/facebookresearch/fairseq,Sequence Models,MIT,ACTIVE,85,82,HIGH,Sequence to Sequence,RESERVE,Reference sequence modeling
+95,huggingface/transformers,https://github.com/huggingface/transformers,Model Library,Apache-2.0,ACTIVE,90,96,HIGH,Model Architecture Hub,STAGED,Weights loading and tokenizer reference
+96,huggingface/tokenizers,https://github.com/huggingface/tokenizers,Tokenization,Apache-2.0,ACTIVE,86,95,HIGH,Rust-Native Tokenizer,RESERVE,Fast BPE/WordPiece tokenization
+97,huggingface/accelerate,https://github.com/huggingface/accelerate,Compute,Apache-2.0,ACTIVE,87,94,HIGH,Multi-GPU/CPU Offloading,RESERVE,Hardware orchestration
+98,pytorch/pytorch,https://github.com/pytorch/pytorch,Tensor Core,BSD-3,ACTIVE,94,98,HIGH,Autograd & Tensor Ops,STAGED,Deep learning and tensor backprop
+99,eclipse-zenoh/zenoh,https://github.com/eclipse-zenoh/zenoh,Transport Wire,Apache-2.0,ACTIVE,97,94,HIGH,Zero-Copy Shared Memory IPC,STAGED,High-speed inter-process cognitive bus
+100,iceoryx/iceoryx2,https://github.com/eclipse-iceoryx/iceoryx2,Transport Wire,Apache-2.0,ACTIVE,95,88,HIGH,Zero-Copy Lock-Free IPC,RESERVE,Microsecond shared-memory transport
