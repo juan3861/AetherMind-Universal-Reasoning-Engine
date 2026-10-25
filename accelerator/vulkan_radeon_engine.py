@@ -261,9 +261,15 @@ class VulkanRadeonComputeEngine:
         pred = np.dot(weights, key)
         err = val - pred
         eta = surprise * momentum
-        # Outer product update
-        delta_w = eta * np.outer(err, key)
+
+        # Normalized LMS / Titans stability scaling (Lyapunov stable)
+        key_norm_sq = float(np.dot(key, key)) + 1e-6
+        norm_factor = 1.0 / max(key_norm_sq, 1.0)
+        delta_w = (eta * norm_factor) * np.outer(err, key)
+
+        # LTI stability bound
         updated_w = (1.0 - decay) * weights + delta_w
+        np.clip(updated_w, -10.0, 10.0, out=updated_w)
         elapsed_us = (time.perf_counter_ns() - t0) / 1000.0
         return updated_w, elapsed_us
 

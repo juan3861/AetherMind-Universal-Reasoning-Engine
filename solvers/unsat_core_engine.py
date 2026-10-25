@@ -4,8 +4,12 @@ Unsat-Core Neuro-Symbolic Engine (Z3 SMT Solver with Assumption Tracking)
 """
 
 import time
+import threading
 from typing import Dict, List, Optional, Tuple, Any, Union
 import z3
+
+# Process-level reentrant lock protecting Z3 C-API global main_ctx from concurrent thread collisions
+_Z3_PROCESS_LOCK = threading.RLock()
 
 import sys
 import os
@@ -26,61 +30,62 @@ class ScopedSolverSession:
         self.base_trackers = base_trackers
 
     def test_candidate(self, candidate_id: str, candidate_expr: str) -> ProofCertificate:
-        start_time = time.perf_counter()
-        self.solver.push()
+        with _Z3_PROCESS_LOCK:
+            start_time = time.perf_counter()
+            self.solver.push()
 
-        tracker = z3.Bool(f"track_{candidate_id}")
-        tracker_name = str(tracker)
-        tracker_to_id = dict(self.base_trackers)
-        tracker_to_id[tracker_name] = candidate_id
+            tracker = z3.Bool(f"track_{candidate_id}")
+            tracker_name = str(tracker)
+            tracker_to_id = dict(self.base_trackers)
+            tracker_to_id[tracker_name] = candidate_id
 
-        try:
-            z3_expr = self.parent._eval_expr(candidate_expr, self.sym_tab)
-            self.solver.assert_and_track(z3_expr, tracker)
-            res = self.solver.check()
-            duration_ms = (time.perf_counter() - start_time) * 1000.0
+            try:
+                z3_expr = self.parent._eval_expr(candidate_expr, self.sym_tab)
+                self.solver.assert_and_track(z3_expr, tracker)
+                res = self.solver.check()
+                duration_ms = (time.perf_counter() - start_time) * 1000.0
 
-            if res == z3.sat:
-                model = self.solver.model()
-                sat_dict = {k: str(model.eval(v, model_completion=True)) for k, v in self.sym_tab.items()}
+                if res == z3.sat:
+                    model = self.solver.model()
+                    sat_dict = {k: str(model.eval(v, model_completion=True)) for k, v in self.sym_tab.items()}
+                    cert = ProofCertificate(
+                        status="CONSISTENT",
+                        solver_backend="Z3_SMT_SCOPED",
+                        is_sound=True,
+                        sat_model=sat_dict,
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+                elif res == z3.unsat:
+                    core = self.solver.unsat_core()
+                    culprits = [tracker_to_id.get(str(t), str(t)) for t in core]
+                    cert = ProofCertificate(
+                        status="INCONSISTENT",
+                        solver_backend="Z3_SMT_SCOPED",
+                        is_sound=True,
+                        unsat_core=culprits,
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+                else:
+                    cert = ProofCertificate(
+                        status="UNKNOWN_TIMEOUT",
+                        solver_backend="Z3_SMT_SCOPED",
+                        is_sound=False,
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+            except Exception as e:
+                duration_ms = (time.perf_counter() - start_time) * 1000.0
                 cert = ProofCertificate(
-                    status="CONSISTENT",
-                    solver_backend="Z3_SMT_SCOPED",
-                    is_sound=True,
-                    sat_model=sat_dict,
-                    verification_duration_ms=round(duration_ms, 3),
-                )
-            elif res == z3.unsat:
-                core = self.solver.unsat_core()
-                culprits = [tracker_to_id.get(str(t), str(t)) for t in core]
-                cert = ProofCertificate(
-                    status="INCONSISTENT",
-                    solver_backend="Z3_SMT_SCOPED",
-                    is_sound=True,
-                    unsat_core=culprits,
-                    verification_duration_ms=round(duration_ms, 3),
-                )
-            else:
-                cert = ProofCertificate(
-                    status="UNKNOWN_TIMEOUT",
+                    status="PARSING_ERROR",
                     solver_backend="Z3_SMT_SCOPED",
                     is_sound=False,
+                    unsat_core=[candidate_id],
+                    derivation_trace=[str(e)],
                     verification_duration_ms=round(duration_ms, 3),
                 )
-        except Exception as e:
-            duration_ms = (time.perf_counter() - start_time) * 1000.0
-            cert = ProofCertificate(
-                status="PARSING_ERROR",
-                solver_backend="Z3_SMT_SCOPED",
-                is_sound=False,
-                unsat_core=[candidate_id],
-                derivation_trace=[str(e)],
-                verification_duration_ms=round(duration_ms, 3),
-            )
-        finally:
-            self.solver.pop()
+            finally:
+                self.solver.pop()
 
-        return cert
+            return cert
 
 
 class UnsatCoreSolver:
@@ -98,28 +103,29 @@ class UnsatCoreSolver:
 
     def create_session(self, variables: Dict[str, VariableType], base_premises: Dict[str, str]) -> ScopedSolverSession:
         """Creates an incremental session with pre-loaded base premises."""
-        solver = z3.Solver()
-        solver.set("timeout", self.timeout_ms)
+        with _Z3_PROCESS_LOCK:
+            solver = z3.Solver()
+            solver.set("timeout", self.timeout_ms)
 
-        sym_tab = {}
-        for var_name, var_type in variables.items():
-            if var_type == VariableType.BOOLEAN:
-                sym_tab[var_name] = z3.Bool(var_name)
-            elif var_type == VariableType.INTEGER:
-                sym_tab[var_name] = z3.Int(var_name)
-            elif var_type == VariableType.REAL:
-                sym_tab[var_name] = z3.Real(var_name)
-            else:
-                sym_tab[var_name] = z3.String(var_name)
+            sym_tab = {}
+            for var_name, var_type in variables.items():
+                if var_type == VariableType.BOOLEAN:
+                    sym_tab[var_name] = z3.Bool(var_name)
+                elif var_type == VariableType.INTEGER:
+                    sym_tab[var_name] = z3.Int(var_name)
+                elif var_type == VariableType.REAL:
+                    sym_tab[var_name] = z3.Real(var_name)
+                else:
+                    sym_tab[var_name] = z3.String(var_name)
 
-        base_trackers = {}
-        for pid, pexpr in base_premises.items():
-            tracker = z3.Bool(f"track_{pid}")
-            base_trackers[str(tracker)] = pid
-            z3_expr = self._eval_expr(pexpr, sym_tab)
-            solver.assert_and_track(z3_expr, tracker)
+            base_trackers = {}
+            for pid, pexpr in base_premises.items():
+                tracker = z3.Bool(f"track_{pid}")
+                base_trackers[str(tracker)] = pid
+                z3_expr = self._eval_expr(pexpr, sym_tab)
+                solver.assert_and_track(z3_expr, tracker)
 
-        return ScopedSolverSession(solver, sym_tab, self, base_trackers)
+            return ScopedSolverSession(solver, sym_tab, self, base_trackers)
 
     def verify_consistency(
         self,
@@ -131,90 +137,97 @@ class UnsatCoreSolver:
         Builds a tracked SMT problem and checks satisfiability.
         Returns a ProofCertificate with sat_model or unsat_core.
         """
-        start_time = time.perf_counter()
-        solver = z3.Solver()
-        solver.set("timeout", self.timeout_ms)
-
-        # 1. Instantiate Z3 variables in a symbol table
-        sym_tab = {}
-        for var_name, var_type in variables.items():
-            if var_type == VariableType.BOOLEAN:
-                sym_tab[var_name] = z3.Bool(var_name)
-            elif var_type == VariableType.INTEGER:
-                sym_tab[var_name] = z3.Int(var_name)
-            elif var_type == VariableType.REAL:
-                sym_tab[var_name] = z3.Real(var_name)
-            else:
-                sym_tab[var_name] = z3.String(var_name)
-
-        # 2. Add tracked premises
-        tracker_to_id = {}
-        all_assertions = {}
-        all_assertions.update(premises)
-        if hypotheses:
-            all_assertions.update(hypotheses)
-
-        for item_id, expr_str in all_assertions.items():
-            tracker = z3.Bool(f"track_{item_id}")
-            tracker_to_id[str(tracker)] = item_id
+        with _Z3_PROCESS_LOCK:
+            start_time = time.perf_counter()
+            solver = None
+            sym_tab = {}
+            tracker_to_id = {}
+            all_assertions = {}
+            z3_expr = None
+            tracker = None
             try:
-                z3_expr = self._eval_expr(expr_str, sym_tab)
-                solver.assert_and_track(z3_expr, tracker)
-            except Exception as e:
+                solver = z3.Solver()
+                solver.set("timeout", self.timeout_ms)
+
+                # 1. Instantiate Z3 variables in a symbol table
+                for var_name, var_type in variables.items():
+                    if var_type == VariableType.BOOLEAN:
+                        sym_tab[var_name] = z3.Bool(var_name)
+                    elif var_type == VariableType.INTEGER:
+                        sym_tab[var_name] = z3.Int(var_name)
+                    elif var_type == VariableType.REAL:
+                        sym_tab[var_name] = z3.Real(var_name)
+                    else:
+                        sym_tab[var_name] = z3.String(var_name)
+
+                # 2. Add tracked premises
+                all_assertions.update(premises)
+                if hypotheses:
+                    all_assertions.update(hypotheses)
+
+                for item_id, expr_str in all_assertions.items():
+                    tracker = z3.Bool(f"track_{item_id}")
+                    tracker_to_id[str(tracker)] = item_id
+                    try:
+                        z3_expr = self._eval_expr(expr_str, sym_tab)
+                        solver.assert_and_track(z3_expr, tracker)
+                    except Exception as e:
+                        duration_ms = (time.perf_counter() - start_time) * 1000.0
+                        return ProofCertificate(
+                            status="PARSING_ERROR",
+                            solver_backend="Z3_SMT",
+                            is_sound=False,
+                            unsat_core=[item_id],
+                            derivation_trace=[f"Failed to parse '{expr_str}': {str(e)}"],
+                            verification_duration_ms=round(duration_ms, 3),
+                        )
+
+                # 3. Check SAT
+                result = solver.check()
                 duration_ms = (time.perf_counter() - start_time) * 1000.0
-                return ProofCertificate(
-                    status="PARSING_ERROR",
-                    solver_backend="Z3_SMT",
-                    is_sound=False,
-                    unsat_core=[item_id],
-                    derivation_trace=[f"Failed to parse '{expr_str}': {str(e)}"],
-                    verification_duration_ms=round(duration_ms, 3),
-                )
 
-        # 3. Check SAT
-        result = solver.check()
-        duration_ms = (time.perf_counter() - start_time) * 1000.0
+                if result == z3.sat:
+                    model = solver.model()
+                    sat_dict = {}
+                    for k, v in sym_tab.items():
+                        val = model.eval(v, model_completion=True)
+                        sat_dict[k] = str(val)
 
-        if result == z3.sat:
-            model = solver.model()
-            sat_dict = {}
-            for k, v in sym_tab.items():
-                val = model.eval(v, model_completion=True)
-                sat_dict[k] = str(val)
-
-            return ProofCertificate(
-                status="CONSISTENT",
-                solver_backend="Z3_SMT",
-                is_sound=True,
-                sat_model=sat_dict,
-                unsat_core=None,
-                derivation_trace=["All assertions are mutually consistent and satisfiable."],
-                verification_duration_ms=round(duration_ms, 3),
-            )
-        elif result == z3.unsat:
-            core = solver.unsat_core()
-            culprits = [tracker_to_id.get(str(t), str(t)) for t in core]
-            return ProofCertificate(
-                status="INCONSISTENT",
-                solver_backend="Z3_SMT",
-                is_sound=True,
-                sat_model=None,
-                unsat_core=culprits,
-                derivation_trace=[
-                    f"Contradiction proven. Minimal Unsatisfiable Core contains {len(culprits)} elements: {culprits}"
-                ],
-                verification_duration_ms=round(duration_ms, 3),
-            )
-        else: # unknown / timeout
-            return ProofCertificate(
-                status="UNKNOWN_TIMEOUT",
-                solver_backend="Z3_SMT",
-                is_sound=False,
-                sat_model=None,
-                unsat_core=None,
-                derivation_trace=[f"Solver returned {str(result)} (timeout/undecidable within limit)."],
-                verification_duration_ms=round(duration_ms, 3),
-            )
+                    return ProofCertificate(
+                        status="CONSISTENT",
+                        solver_backend="Z3_SMT",
+                        is_sound=True,
+                        sat_model=sat_dict,
+                        unsat_core=None,
+                        derivation_trace=["All assertions are mutually consistent and satisfiable."],
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+                elif result == z3.unsat:
+                    core = solver.unsat_core()
+                    culprits = [tracker_to_id.get(str(t), str(t)) for t in core]
+                    return ProofCertificate(
+                        status="INCONSISTENT",
+                        solver_backend="Z3_SMT",
+                        is_sound=True,
+                        sat_model=None,
+                        unsat_core=culprits,
+                        derivation_trace=[
+                            f"Contradiction proven. Minimal Unsatisfiable Core contains {len(culprits)} elements: {culprits}"
+                        ],
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+                else: # unknown / timeout
+                    return ProofCertificate(
+                        status="UNKNOWN_TIMEOUT",
+                        solver_backend="Z3_SMT",
+                        is_sound=False,
+                        sat_model=None,
+                        unsat_core=None,
+                        derivation_trace=[f"Solver returned {str(result)} (timeout/undecidable within limit)."],
+                        verification_duration_ms=round(duration_ms, 3),
+                    )
+            finally:
+                del solver, sym_tab, tracker_to_id, all_assertions, z3_expr, tracker
 
     def _eval_expr(self, expr_str: str, sym_tab: Dict[str, Any]) -> z3.ExprRef:
         """
