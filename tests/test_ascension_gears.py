@@ -14,6 +14,7 @@ if PARENT_DIR not in sys.path:
     sys.path.insert(0, PARENT_DIR)
 
 from accelerator.native_fusion import NativeVectorizedKernel, SharedMemoryRingBuffer
+from accelerator.vulkan_radeon_engine import VulkanRadeonComputeEngine
 from learning.lean4_autoplay import Lean4AutoPlayEngine
 from latent.homotopy_manifold import HomotopyManifoldEngine
 from thermodynamics.reversible_memory import AdiabaticReversibleMemory
@@ -78,9 +79,28 @@ class TestAscensionGears(unittest.TestCase):
         self.assertEqual(metrics["total_bits_conserved"], 128)
         self.assertTrue(metrics["is_adiabatic_reversible"])
 
+    def test_gear22_vulkan_radeon_engine(self):
+        engine = VulkanRadeonComputeEngine()
+        diag = engine.get_diagnostics()
+        self.assertFalse(diag["cuda_required"])
+        self.assertTrue(diag["spirv_pipeline_verified"])
+
+        logits = np.random.randn(1024).astype(np.float32)
+        h, v, us = engine.parallel_varentropy(logits, top_k=256)
+        self.assertGreater(h, 0.0)
+        self.assertGreaterEqual(v, 0.0)
+        self.assertLess(us, 50000.0)  # Microsecond execution
+
+        w = np.zeros((32, 32), dtype=np.float32)
+        k = np.random.randn(32).astype(np.float32)
+        val = np.random.randn(32).astype(np.float32)
+        w_next, us_w = engine.titans_fast_weight_step(w, k, val, surprise=0.9)
+        self.assertEqual(w_next.shape, (32, 32))
+        self.assertLess(us_w, 20000.0)
+
     def test_universal_gear_all_21_gears_unified(self):
         gear = UniversalReasoningGear()
-        # Verify 21 gears
+        # Verify 22 gears unified
         self.assertIsNotNone(gear.phase_nav)     # 2
         self.assertIsNotNone(gear.solver)        # 3, 4
         self.assertIsNotNone(gear.abductive)     # 5
@@ -100,6 +120,12 @@ class TestAscensionGears(unittest.TestCase):
         self.assertIsNotNone(gear.autoplay)      # 19 (Ascension)
         self.assertIsNotNone(gear.homotopy)      # 20 (Ascension)
         self.assertIsNotNone(gear.reversible_mem)# 21 (Ascension)
+        self.assertIsNotNone(gear.vulkan_radeon) # 22 (Vulkan Radeon Zero-CUDA)
+
+        # Test gear-level accelerated call
+        res = gear.accelerate_vulkan_radeon_step(logits=[1.0, 2.5, 0.5, -1.0])
+        self.assertFalse(res["cuda_required"])
+        self.assertGreater(res["entropy"], 0.0)
 
 
 if __name__ == "__main__":

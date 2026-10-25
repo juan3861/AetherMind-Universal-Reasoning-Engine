@@ -5,6 +5,7 @@ AetherMind Mythos Protocol - 2077 Master Cognitive Kernel
 
 import time
 import uuid
+import numpy as np
 from typing import Dict, List, Optional, Any, Union, Sequence
 
 import sys
@@ -41,6 +42,7 @@ from solvers.cpsat_solver import CPSATSolverEngine
 from verifier.lean4_prover import Lean4TheoremProver
 from transport.zenoh_wire import ZenohReasoningWire
 from accelerator.native_fusion import NativeVectorizedKernel
+from accelerator.vulkan_radeon_engine import VulkanRadeonComputeEngine
 from learning.lean4_autoplay import Lean4AutoPlayEngine
 from latent.homotopy_manifold import HomotopyManifoldEngine
 from thermodynamics.reversible_memory import AdiabaticReversibleMemory
@@ -93,6 +95,7 @@ class UniversalReasoningGear:
         self.lean4 = Lean4TheoremProver()
         self.zenoh_wire = ZenohReasoningWire()
         self.accelerator = NativeVectorizedKernel()
+        self.vulkan_radeon = VulkanRadeonComputeEngine()
         self.autoplay = Lean4AutoPlayEngine(prover=self.lean4, titans_memory=self.titans_ttt)
         self.homotopy = HomotopyManifoldEngine()
         self.reversible_mem = AdiabaticReversibleMemory()
@@ -293,6 +296,27 @@ class UniversalReasoningGear:
         if is_logits:
             return self.phase_nav.compute_from_logits(distribution)
         return self.phase_nav.compute_from_probs(distribution)
+
+    def accelerate_vulkan_radeon_step(
+        self,
+        logits: Sequence[float],
+        top_k: int = 512,
+    ) -> Dict[str, Any]:
+        """
+        Executes hardware-aware thermodynamic varentropy step via the
+        Zero-CUDA Vulkan/Radeon accelerator engine with microsecond latency.
+        """
+        arr = np.asarray(logits, dtype=np.float32)
+        h, v, elapsed_us = self.vulkan_radeon.parallel_varentropy(arr, top_k=top_k)
+        diag = self.vulkan_radeon.get_diagnostics()
+        return {
+            "entropy": h,
+            "varentropy": v,
+            "latency_us": elapsed_us,
+            "backend": diag["active_backend"],
+            "gpu_hardware": diag["gpu_model"],
+            "cuda_required": False
+        }
 
     def _default_candidate_generator(self, current_node: HypothesisNode, problem: ProblemIR) -> List[HypothesisNode]:
         """Simple baseline generator when external LLM/policy is not attached."""
