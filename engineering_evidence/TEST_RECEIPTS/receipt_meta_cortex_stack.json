@@ -1,0 +1,13 @@
+{
+  "receipt_id": "c07c66ed13243ebb",
+  "test_target": "tests/test_meta_cortex_stack.py",
+  "associated_requirements": "FR-01, FR-09, FR-10",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 6730.9,
+  "timestamp": "2026-10-25T21:16:51Z",
+  "stdout_digest": "b5104b7b8ddeba2bcc9f82be8d3e993906464371093b355c2f7158f4f0c3ec37",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_HIPPORAG]: PASS. Multi-hop associative retrieval verified: ['prop_1', 'DeepSeek', 'MoE', 'Architecture', 'prop_2', 'Bandwidth']\n[TEST_TEXTGRAD]: PASS. Textual gradient backpropagation & parameter update verified.\n[TEST_OPENAI_PROXY]: PASS. Full OpenAI-compatible proxy interceptor verified."
+}

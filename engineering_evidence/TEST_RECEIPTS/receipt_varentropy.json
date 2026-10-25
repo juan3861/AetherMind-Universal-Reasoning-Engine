@@ -1,0 +1,13 @@
+{
+  "receipt_id": "6e81d7065f65a765",
+  "test_target": "tests/test_varentropy.py",
+  "associated_requirements": "FR-02",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 3046.31,
+  "timestamp": "2026-10-25T21:16:29Z",
+  "stdout_digest": "9d40f21247222bf48e18d0727e51cac61f948e5ee2c090b0eaa30018542c04ac",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_VARENTROPY]: PASS. All thermodynamic quadrant transitions verified."
+}

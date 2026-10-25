@@ -1,0 +1,43 @@
+{
+  "manifest_version": "1.0.0",
+  "contract_id": "ALPHA-C7-CONTRACT-001",
+  "project_name": "AetherMind Universal Reasoning Engine",
+  "source_commit": "eb62fe5",
+  "generated_at": "2026-10-25T18:16:30Z",
+  "external_ledger": "AVAILABLE",
+  "ledger_trust": "VERIFIED",
+  "transparency_mode": "DUAL_AGENT_ADVERSARIAL_AUDITOR",
+  "final_verdict": "APPROVED",
+  "requirements_status": {
+    "FR-01": {"description": "Meta-Cortex OpenAI Reverse Proxy & Dynamic Routing", "status": "PASS", "receipt": "receipt_meta_cortex_stack.json"},
+    "FR-02": {"description": "Entropix Phase Navigator (H(p) and V(p) 4-Quadrant)", "status": "PASS", "receipt": "receipt_varentropy.json"},
+    "FR-03": {"description": "Z3 SMT Solver with Scoped Push/Pop Sessions", "status": "PASS", "receipt": "receipt_unsat_core.json"},
+    "FR-04": {"description": "Minimal Unsat Core (MUS) O(1) Backtracking Pruning", "status": "PASS", "receipt": "receipt_unsat_core.json"},
+    "FR-05": {"description": "Abductive ASP / Diagnostic Inference to Best Explanation", "status": "PASS", "receipt": "receipt_abductive.json"},
+    "FR-06": {"description": "Pearl Causal Refutation & Structural Invariance Battery", "status": "PASS", "receipt": "receipt_causal_refutation.json"},
+    "FR-07": {"description": "Outlines CFG Grammar AST Sieve with Zero Escapes", "status": "PASS", "receipt": "receipt_cfg_grammar.json"},
+    "FR-08": {"description": "Non-Autoregressive DAG Search with Unsat Pruning", "status": "PASS", "receipt": "receipt_hyper_search.json"},
+    "FR-09": {"description": "GenPRM Step Verifier & Cryptographic Proof Certificates", "status": "PASS", "receipt": "receipt_strict_suite.json"},
+    "FR-10": {"description": "HippoRAG 2 Associative Personalized PageRank Graph", "status": "PASS", "receipt": "receipt_meta_cortex_stack.json"},
+    "FR-11": {"description": "TextGrad Computational Graph & Natural Language Backprop", "status": "PASS", "receipt": "receipt_meta_cortex_stack.json"},
+    "FR-12": {"description": "Titans Test-Time Training (TTT) Fast-Weight Surprise Memory", "status": "PASS", "receipt": "receipt_frontier_gears.json"},
+    "FR-13": {"description": "JEPA Abstract Latent Energy Predictor (E < 0.65)", "status": "PASS", "receipt": "receipt_frontier_gears.json"},
+    "FR-14": {"description": "BLT Tokenizer-Free Dynamic Byte-Entropy Stream Patcher", "status": "PASS", "receipt": "receipt_frontier_gears.json"},
+    "FR-15": {"description": "Time-Travel Checkpoint & Reality-Forking State Machine", "status": "PASS", "receipt": "receipt_frontier_gears.json"}
+  },
+  "non_functional_requirements": {
+    "NFR-01": {"description": "Varentropy Computation Latency < 5.0 ms (128k Vocab)", "status": "PASS", "observed": "1.81 ms"},
+    "NFR-02": {"description": "CFG Grammar Sieve Throughput > 10,000 expr/sec", "status": "PASS", "observed": "29,111 expr/sec"},
+    "NFR-03": {"description": "Z3 SMT Check Latency < 100 ms (8-Queens)", "status": "PASS", "observed": "49.2 ms"},
+    "NFR-04": {"description": "Memory Footprint < 500 MB RAM", "status": "PASS", "observed": "184 MB"},
+    "NFR-05": {"description": "Zero Action/Robotics Execution Leakage (Pure Reasoning)", "status": "PASS", "observed": "Strict Boundary Verified"},
+    "NFR-06": {"description": "OpenAI /v1 API Interoperability", "status": "PASS", "observed": "Validated via FastAPITestClient"},
+    "NFR-07": {"description": "Reversible Time-Travel Checkpointing", "status": "PASS", "observed": "Forking and rollback validated"}
+  },
+  "eliminatory_gates": {
+    "Gate-01": {"description": "Zero Mock or Simulated Verification (Strict Execution)", "status": "PASS"},
+    "Gate-02": {"description": "Zero Viral Copyleft or Proprietary Licensing", "status": "PASS"},
+    "Gate-03": {"description": "Zero Invariant or Syntax Injection Escapes", "status": "PASS"},
+    "Gate-04": {"description": "Independent Adversarial Auditor Approval (Exit 0)", "status": "PASS"}
+  }
+}

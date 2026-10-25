@@ -1,0 +1,10 @@
+{
+  "component_id": "ortools-cpsat-solver",
+  "upstream_repo": "https://github.com/google/or-tools",
+  "license": "Apache-2.0",
+  "relevance_score": 91,
+  "readiness_score": 89,
+  "staging_status": "STAGED",
+  "sandbox_path": "external_component_candidates/adapters/ortools_cpsat_adapter.py",
+  "rollback_strategy": "Zero runtime impact; standalone decoupled adapter module"
+}

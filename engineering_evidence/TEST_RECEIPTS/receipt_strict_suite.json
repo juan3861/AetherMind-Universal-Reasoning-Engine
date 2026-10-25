@@ -1,0 +1,13 @@
+{
+  "receipt_id": "3261065834f161dc",
+  "test_target": "tests/strict_audit_suite.py",
+  "associated_requirements": "Gate-01, Gate-02, Gate-03, Gate-04",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 7508.19,
+  "timestamp": "2026-10-25T21:17:04Z",
+  "stdout_digest": "62d7a0ccf34a8ac1d0b8757cbf3b287efb8edec064263375b5479c9397db3bcc",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "================================================================================\n [AETHERMIND] UNIVERSAL REASONING GEAR - STRICT EMPIRICAL AUDITOR\n [DIMENS\u00c3O EXCLUSIVA: LINHA DE RACIOC\u00cdNIO PURA - 7 FASES SUPREMAS]\n================================================================================\n\n[PHA"
+}

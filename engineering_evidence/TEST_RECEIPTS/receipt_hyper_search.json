@@ -1,0 +1,13 @@
+{
+  "receipt_id": "944991f1879f4871",
+  "test_target": "tests/test_hyper_search.py",
+  "associated_requirements": "FR-08",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 3398.71,
+  "timestamp": "2026-10-25T21:16:40Z",
+  "stdout_digest": "152e0749658d4345e4e6ff58f16bfc1b099333f4503763bc2a61d25366b453d8",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_HYPER_SEARCH]: PASS. Best trajectory: ['root', 'hyp_valid_1', 'hyp_valid_step2'], Pruned nodes: 1"
+}

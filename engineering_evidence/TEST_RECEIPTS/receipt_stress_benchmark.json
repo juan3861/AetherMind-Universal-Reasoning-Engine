@@ -1,0 +1,13 @@
+{
+  "receipt_id": "ac1e13008a3b8959",
+  "test_target": "tests/stress_benchmark_suite.py",
+  "associated_requirements": "NFR-01, NFR-02, NFR-03",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 5474.95,
+  "timestamp": "2026-10-25T21:16:56Z",
+  "stdout_digest": "05e7a57aefa3e1ddb21c51be7787e180d7f90ed837c286147a3433f40b7e78d9",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "================================================================================\n [AETHERMIND 2077] EXTREME REASONING STRESS & LATENCY PROFILER\n================================================================================\n\n--- [BENCHMARK 1/5]: Thermodynamic Varentropy over 128k Token Vocab ---\n->"
+}

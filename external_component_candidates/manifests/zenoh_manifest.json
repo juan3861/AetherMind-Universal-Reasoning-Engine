@@ -1,0 +1,11 @@
+{
+  "component_id": "zenoh-ipc-wire",
+  "upstream_repo": "https://github.com/eclipse-zenoh/zenoh-python",
+  "license": "Apache-2.0 / EPL-2.0",
+  "relevance_score": 92,
+  "readiness_score": 88,
+  "staging_status": "STAGED",
+  "sandbox_path": "external_component_candidates/adapters/zenoh_ipc_adapter.py",
+  "benchmark_script": "external_component_candidates/benchmarks/benchmark_ipc_latency.py",
+  "rollback_strategy": "Zero runtime impact; standalone decoupled adapter module"
+}

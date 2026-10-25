@@ -1,0 +1,10 @@
+{
+  "component_id": "lean4-repl-bridge",
+  "upstream_repo": "https://github.com/leanprover-community/lean4",
+  "license": "Apache-2.0",
+  "relevance_score": 94,
+  "readiness_score": 82,
+  "staging_status": "STAGED",
+  "sandbox_path": "external_component_candidates/adapters/lean4_bridge_adapter.py",
+  "rollback_strategy": "Zero runtime impact; standalone decoupled adapter module"
+}

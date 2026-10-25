@@ -1,0 +1,13 @@
+{
+  "receipt_id": "8f07ca311b6ec454",
+  "test_target": "tests/test_frontier_gears.py",
+  "associated_requirements": "FR-11, FR-12, FR-13, FR-14",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 3137.3,
+  "timestamp": "2026-10-25T21:16:44Z",
+  "stdout_digest": "7a44d32ddd02e2207d87362e8a80202dab0c8aa5916c06c29131f272db4706ee",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_TITANS_TTT]: PASS. Initial surprise: 1.0 -> Consolidated: 0.81\n[TEST_JEPA]: PASS. Latent energy evaluation (Coherent: 0.5018, Incoherent: 0.7523)\n[TEST_BLT]: PASS. Tokenizer-free dynamic byte stream parsed into 17 entropy-guided patches.\n[TEST_DATALOG]: PASS. Multi-hop provenance semiring deri"
+}

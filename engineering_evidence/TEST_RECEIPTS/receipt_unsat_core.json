@@ -1,0 +1,13 @@
+{
+  "receipt_id": "d2474f2da3093332",
+  "test_target": "tests/test_unsat_core.py",
+  "associated_requirements": "FR-03, FR-04",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 2709.41,
+  "timestamp": "2026-10-25T21:16:31Z",
+  "stdout_digest": "0fc6d277e8c3985cb477581176bfb09890ffcb384a41dccec4420e2c0ca24518",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_UNSAT_CORE]: PASS. Minimal Unsat Core identified correctly: ['p4', 'p2', 'p1']"
+}

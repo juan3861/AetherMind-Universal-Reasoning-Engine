@@ -1,0 +1,13 @@
+{
+  "receipt_id": "bbece72a2a9577d5",
+  "test_target": "tests/test_causal_refutation.py",
+  "associated_requirements": "FR-06",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 2727.75,
+  "timestamp": "2026-10-25T21:16:36Z",
+  "stdout_digest": "8c50c46e0ae9c8782d80ee1cb6545efa89047d704fceff612a81f7a059b2f2b0",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_PEARL_CAUSAL]: PASS. Causal robustness score (Genuine: 0.6500000000000001, Spurious: 0.2)"
+}

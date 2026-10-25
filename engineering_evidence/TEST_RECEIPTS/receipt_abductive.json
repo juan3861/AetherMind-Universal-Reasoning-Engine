@@ -1,0 +1,13 @@
+{
+  "receipt_id": "a2858eb0b7aa0061",
+  "test_target": "tests/test_abductive.py",
+  "associated_requirements": "FR-05",
+  "source_commit": "eb62fe5",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 2474.51,
+  "timestamp": "2026-10-25T21:16:34Z",
+  "stdout_digest": "bee2ab1d50ccbde28d298be766ea63fc6259b4337739879c4b8fa01aa1717d7e",
+  "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sample": "[TEST_ABDUCTIVE]: PASS. Diagnostic ranking & contradiction filtering verified."
+}
