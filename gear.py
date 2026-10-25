@@ -40,6 +40,10 @@ from search.time_travel_checkpoint import TimeTravelEngine
 from solvers.cpsat_solver import CPSATSolverEngine
 from verifier.lean4_prover import Lean4TheoremProver
 from transport.zenoh_wire import ZenohReasoningWire
+from accelerator.native_fusion import NativeVectorizedKernel
+from learning.lean4_autoplay import Lean4AutoPlayEngine
+from latent.homotopy_manifold import HomotopyManifoldEngine
+from thermodynamics.reversible_memory import AdiabaticReversibleMemory
 
 
 class UniversalReasoningGear:
@@ -88,6 +92,10 @@ class UniversalReasoningGear:
         self.cpsat = CPSATSolverEngine()
         self.lean4 = Lean4TheoremProver()
         self.zenoh_wire = ZenohReasoningWire()
+        self.accelerator = NativeVectorizedKernel()
+        self.autoplay = Lean4AutoPlayEngine(prover=self.lean4, titans_memory=self.titans_ttt)
+        self.homotopy = HomotopyManifoldEngine()
+        self.reversible_mem = AdiabaticReversibleMemory()
         self.searcher = HyperSearchOrchestrator(
             unsat_solver=self.solver,
             phase_navigator=self.phase_nav,

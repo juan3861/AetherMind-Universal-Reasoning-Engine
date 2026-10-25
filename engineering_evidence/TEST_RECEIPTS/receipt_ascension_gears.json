@@ -1,0 +1,13 @@
+{
+  "receipt_id": "7a12318b0d3e0011",
+  "test_target": "tests/test_ascension_gears.py",
+  "associated_requirements": "FR-19, FR-20, FR-21, FR-22 (2077 Ascension)",
+  "source_commit": "HEAD",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 7079.39,
+  "timestamp": "2026-10-25T21:51:32Z",
+  "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_digest": "533131dad8973c589ae697ab1dd346cc55caa134cd1e536cedf26f1b057c0f1f",
+  "stdout_sample": ""
+}

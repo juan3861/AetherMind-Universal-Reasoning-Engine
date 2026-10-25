@@ -35,6 +35,7 @@ from test_promoted_gears import TestPromotedGears
 from test_adversarial_fuzzing import TestAdversarialFuzzing
 from test_ab_prompt_harness import TestABPromptHarness
 from test_live_proxy_e2e import TestLiveProxyE2E
+from test_ascension_gears import TestAscensionGears
 
 
 def run_e2e_gear_audit():
@@ -102,7 +103,7 @@ def main():
     t0 = time.perf_counter()
     print("================================================================================")
     print(" [AETHERMIND] UNIVERSAL REASONING GEAR - STRICT EMPIRICAL AUDITOR")
-    print(" [DIMENSÃO EXCLUSIVA: LINHA DE RACIOCÍNIO PURA - 13 FASES SUPREMAS]")
+    print(" [DIMENSÃO EXCLUSIVA: LINHA DE RACIOCÍNIO PURA - 14 FASES SUPREMAS]")
     print("================================================================================")
 
     print("\n[PHASE 1/13]: Testing Thermodynamic Varentropy (Entropix Phase Space)...")
@@ -161,7 +162,7 @@ def main():
     suite_ab.test_ab_comparative_matrix()
     print("A/B Prompt Matrix: PASS")
 
-    print("\n[PHASE 13/13]: Testing Live OpenAI Proxy End-to-End Verification...")
+    print("\n[PHASE 13/14]: Testing Live OpenAI Proxy End-to-End Verification...")
     suite_live = TestLiveProxyE2E()
     suite_live.setUp()
     suite_live.test_proxy_health_endpoint()
@@ -169,9 +170,18 @@ def main():
     suite_live.test_proxy_chat_completions_deliberative_flow()
     print("Live Proxy E2E: PASS")
 
+    print("\n[PHASE 14/14]: Testing 2077 Ascension Gears (Gears 18-21: Native Vector, Lean4 AutoPlay, HoTT, Landauer)...")
+    suite_ascension = TestAscensionGears()
+    suite_ascension.test_gear18_native_vectorized_kernel()
+    suite_ascension.test_gear19_lean4_autoplay_engine()
+    suite_ascension.test_gear20_homotopy_manifold()
+    suite_ascension.test_gear21_adiabatic_reversible_memory()
+    suite_ascension.test_universal_gear_all_21_gears_unified()
+    print("2077 Ascension Gears 18-21: PASS")
+
     total_time = round((time.perf_counter() - t0) * 1000.0, 2)
     print(f"\n================================================================================")
-    print(f" ALL 13 PHASES PASSED WITH ZERO ERRORS in {total_time}ms.")
+    print(f" ALL 14 PHASES PASSED WITH ZERO ERRORS in {total_time}ms.")
     print(" VERDICT: EMPIRICALLY AUDITED & APPROVED (STRICT AUDITOR EXIT 0)")
     print("================================================================================")
     sys.exit(0)
