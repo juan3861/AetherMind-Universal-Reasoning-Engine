@@ -140,7 +140,13 @@ class MetaCortexProxy:
         if reasoning_trace:
             choice_msg["reasoning_content"] = reasoning_trace
 
+        custom_headers = {
+            "x-reasoning-system": "deliberative" if is_reasoning_task else "fast_path",
+            "x-proof-status": cert.status if cert else "NONE",
+        }
+
         return JSONResponse(
+            headers=custom_headers,
             content={
                 "id": completion_id,
                 "object": "chat.completion",

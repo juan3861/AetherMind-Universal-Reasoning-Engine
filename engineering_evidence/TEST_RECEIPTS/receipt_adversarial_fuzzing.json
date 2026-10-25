@@ -1,0 +1,13 @@
+{
+  "receipt_id": "51bab925ca062a52",
+  "test_target": "tests/test_adversarial_fuzzing.py",
+  "associated_requirements": "NFR-03, Gate-03",
+  "source_commit": "99c47f0",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 3515.58,
+  "timestamp": "2026-10-25T21:32:12Z",
+  "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_digest": "a749dcb0b2c27364c1e60944702ef71ad9fce3f1f0367f1d793d9c947224d096",
+  "stdout_sample": ""
+}

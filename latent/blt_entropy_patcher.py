@@ -34,23 +34,20 @@ class BLTBytePatcher:
             entropy -= p * math.log2(p)
         return entropy
 
-    def patch_stream(self, text: str) -> List[Dict[str, Any]]:
+    def patch_bytes(self, raw_bytes: bytes) -> List[Dict[str, Any]]:
         """
-        Dynamically segments input text into byte patches guided by entropy.
+        Dynamically segments input raw bytes into byte patches guided by entropy.
         """
-        raw_bytes = text.encode("utf-8")
         patches = []
         i = 0
         n = len(raw_bytes)
 
         while i < n:
-            # Lookahead window of up to max_patch bytes
             window_size = min(self.max_patch, n - i)
             window = raw_bytes[i : i + window_size]
 
             local_entropy = self.compute_local_byte_entropy(window)
 
-            # If entropy is high (complex logic, syntax, numbers), use fine-grained patches
             if local_entropy >= self.entropy_threshold:
                 current_patch_len = max(self.min_patch, window_size // 4)
                 resolution = "FINE_GRAINED"
@@ -58,14 +55,21 @@ class BLTBytePatcher:
                 current_patch_len = window_size
                 resolution = "COARSE_FAST"
 
-            patch_bytes = raw_bytes[i : i + current_patch_len]
+            patch_chunk = raw_bytes[i : i + current_patch_len]
             patches.append({
                 "patch_id": len(patches),
-                "byte_length": len(patch_bytes),
-                "text": patch_bytes.decode("utf-8", errors="replace"),
+                "byte_length": len(patch_chunk),
+                "text": patch_chunk.decode("utf-8", errors="replace"),
                 "local_entropy": round(local_entropy, 3),
                 "resolution": resolution,
             })
             i += current_patch_len
 
         return patches
+
+    def patch_stream(self, text: str) -> List[Dict[str, Any]]:
+        """
+        Dynamically segments input text into byte patches guided by entropy.
+        """
+        raw_bytes = text.encode("utf-8")
+        return self.patch_bytes(raw_bytes)

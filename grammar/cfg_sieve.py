@@ -46,6 +46,9 @@ class CFGGrammarSieve:
         if not self._check_parentheses_balanced(expr_str):
             return False, "Unbalanced parentheses or brackets"
 
+        if re.search(r'(\+\+|--|\*\*|//)', expr_str):
+            return False, "Forbidden consecutive operators"
+
         # 2. AST parsing within safe grammar subset
         try:
             tree = ast.parse(expr_str, mode="eval")
@@ -93,9 +96,13 @@ class CFGGrammarSieve:
         rejected = []
 
         for c in candidates:
-            expr = getattr(c, expr_attr, None)
+            if isinstance(c, str):
+                expr = c
+            else:
+                expr = getattr(c, expr_attr, None)
+
             if expr is None:
-                valid.append(c)
+                rejected.append((c, "Missing expression"))
                 continue
 
             is_valid, err = self.validate_expression(str(expr))

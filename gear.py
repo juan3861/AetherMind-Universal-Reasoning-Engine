@@ -37,6 +37,9 @@ from latent.jepa_latent_predictor import JEPALatentPredictor
 from latent.blt_entropy_patcher import BLTBytePatcher
 from solvers.differentiable_provenance import DifferentiableDatalogEngine
 from search.time_travel_checkpoint import TimeTravelEngine
+from solvers.cpsat_solver import CPSATSolverEngine
+from verifier.lean4_prover import Lean4TheoremProver
+from transport.zenoh_wire import ZenohReasoningWire
 
 
 class UniversalReasoningGear:
@@ -82,6 +85,9 @@ class UniversalReasoningGear:
         self.blt = BLTBytePatcher()
         self.datalog = DifferentiableDatalogEngine()
         self.time_travel = TimeTravelEngine()
+        self.cpsat = CPSATSolverEngine()
+        self.lean4 = Lean4TheoremProver()
+        self.zenoh_wire = ZenohReasoningWire()
         self.searcher = HyperSearchOrchestrator(
             unsat_solver=self.solver,
             phase_navigator=self.phase_nav,

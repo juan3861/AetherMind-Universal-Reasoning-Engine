@@ -1,0 +1,13 @@
+{
+  "receipt_id": "cde29c71d605c13d",
+  "test_target": "tests/test_ab_prompt_harness.py",
+  "associated_requirements": "ALPHA-C7-SEC-12",
+  "source_commit": "99c47f0",
+  "status": "PASS",
+  "exit_code": 0,
+  "duration_ms": 6392.0,
+  "timestamp": "2026-10-25T21:32:18Z",
+  "stdout_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_digest": "fcf5e7777421dd9a48e1ab042ceb43822ea3b0dac7c1365ead439ad70c885d12",
+  "stdout_sample": ""
+}
