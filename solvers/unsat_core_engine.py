@@ -5,6 +5,7 @@ Unsat-Core Neuro-Symbolic Engine (Z3 SMT Solver with Assumption Tracking)
 
 import time
 import threading
+import gc
 from typing import Dict, List, Optional, Tuple, Any, Union
 import z3
 
@@ -96,6 +97,7 @@ class ScopedSolverSession:
                 )
             finally:
                 self.solver.pop()
+                gc.collect()
 
             return cert
 
@@ -240,6 +242,7 @@ class UnsatCoreSolver:
                     )
             finally:
                 del solver, sym_tab, tracker_to_id, all_assertions, z3_expr, tracker
+                gc.collect()
 
     def _eval_expr(self, expr_str: str, sym_tab: Dict[str, Any]) -> z3.ExprRef:
         """

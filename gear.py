@@ -5,6 +5,7 @@ AetherMind Mythos Protocol - 2077 Master Cognitive Kernel
 
 import time
 import uuid
+import threading
 import numpy as np
 from typing import Dict, List, Optional, Any, Union, Sequence
 
@@ -99,6 +100,7 @@ class UniversalReasoningGear:
         self.autoplay = Lean4AutoPlayEngine(prover=self.lean4, titans_memory=self.titans_ttt)
         self.homotopy = HomotopyManifoldEngine()
         self.reversible_mem = AdiabaticReversibleMemory()
+        self._lock = threading.RLock()
         self.searcher = HyperSearchOrchestrator(
             unsat_solver=self.solver,
             phase_navigator=self.phase_nav,
@@ -166,33 +168,34 @@ class UniversalReasoningGear:
         Direct formal check of premises and hypotheses using Z3 tracked assertions.
         Pre-filters expressions through CFG Grammar Sieve.
         """
-        self.grammar.set_allowed_variables(set(variables.keys()))
-        for pid, pexpr in premises.items():
-            is_valid, err = self.grammar.validate_expression(pexpr)
-            if not is_valid:
-                return ProofCertificate(
-                    status="PARSING_ERROR",
-                    solver_backend="CFG_SIEVE",
-                    is_sound=False,
-                    unsat_core=[pid],
-                    derivation_trace=[f"Premise '{pid}' violated CFG grammar: {err}"],
-                    verification_duration_ms=0.01,
-                )
-
-        if hypotheses:
-            for hid, hexpr in hypotheses.items():
-                is_valid, err = self.grammar.validate_expression(hexpr)
+        with self._lock:
+            self.grammar.set_allowed_variables(set(variables.keys()))
+            for pid, pexpr in premises.items():
+                is_valid, err = self.grammar.validate_expression(pexpr)
                 if not is_valid:
                     return ProofCertificate(
                         status="PARSING_ERROR",
                         solver_backend="CFG_SIEVE",
                         is_sound=False,
-                        unsat_core=[hid],
-                        derivation_trace=[f"Hypothesis '{hid}' violated CFG grammar: {err}"],
+                        unsat_core=[pid],
+                        derivation_trace=[f"Premise '{pid}' violated CFG grammar: {err}"],
                         verification_duration_ms=0.01,
                     )
 
-        return self.solver.verify_consistency(variables, premises, hypotheses)
+            if hypotheses:
+                for hid, hexpr in hypotheses.items():
+                    is_valid, err = self.grammar.validate_expression(hexpr)
+                    if not is_valid:
+                        return ProofCertificate(
+                            status="PARSING_ERROR",
+                            solver_backend="CFG_SIEVE",
+                            is_sound=False,
+                            unsat_core=[hid],
+                            derivation_trace=[f"Hypothesis '{hid}' violated CFG grammar: {err}"],
+                            verification_duration_ms=0.01,
+                        )
+
+            return self.solver.verify_consistency(variables, premises, hypotheses)
 
     def refuting_causal_audit(
         self,
