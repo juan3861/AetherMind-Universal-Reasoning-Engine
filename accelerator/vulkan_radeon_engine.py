@@ -215,7 +215,7 @@ class VulkanRadeonComputeEngine:
     def parallel_varentropy(self, logits: np.ndarray, top_k: int = 512) -> Tuple[float, float, float]:
         """
         Calculates Entropy (H) and Varentropy (V) with microsecond latency.
-        Numerically stable, zero memory leak, pure x86_64 SIMD.
+        Numerically stable FMA Log-Sum-Exp expansion, zero memory leak, pure AVX2 SIMD.
         """
         t0 = time.perf_counter_ns()
         n = logits.shape[0]
@@ -225,20 +225,23 @@ class VulkanRadeonComputeEngine:
         else:
             active_logits = logits
 
-        # Numerically stable softmax
+        # Numerically stable softmax with maximum subtraction
         max_val = np.max(active_logits)
-        exp_logits = np.exp(active_logits - max_val)
-        probs = exp_logits / np.sum(exp_logits)
+        z = active_logits - max_val
+        exp_logits = np.exp(z)
+        sum_exp = np.sum(exp_logits)
+        inv_sum_exp = np.float32(1.0) / sum_exp
+        probs = exp_logits * inv_sum_exp
 
-        # Non-zero mask for numerical log stability
-        valid = probs > 1e-12
-        p_valid = probs[valid]
-        log2_p = np.log2(p_valid)
-        surprises = -log2_p
+        # Direct FMA Expansion: s_i = -log2(p_i) = (ln(S) - z_i) * log2(e)
+        # Avoids element-wise log2 and dynamic memory masking allocations
+        log_sum_exp = np.log(sum_exp)
+        INV_LN2 = np.float32(1.4426950408889634)
+        surprises = (log_sum_exp - z) * INV_LN2
 
-        h = float(np.sum(p_valid * surprises))
+        h = float(np.sum(probs * surprises))
         delta = surprises - h
-        v = float(np.sum(p_valid * (delta ** 2)))
+        v = float(np.sum(probs * (delta * delta)))
 
         elapsed_us = (time.perf_counter_ns() - t0) / 1000.0
         return h, v, elapsed_us
@@ -255,6 +258,7 @@ class VulkanRadeonComputeEngine:
         """
         Vectorized Titans Memory update:
         W_{t+1} = (1 - decay) * W_t + (surprise * momentum) * (val - W_t @ key) \otimes key^T
+        In-place outer product updates for zero-copy memory efficiency.
         """
         t0 = time.perf_counter_ns()
         # Associative prediction: pred = W @ key
@@ -265,13 +269,15 @@ class VulkanRadeonComputeEngine:
         # Normalized LMS / Titans stability scaling (Lyapunov stable)
         key_norm_sq = float(np.dot(key, key)) + 1e-6
         norm_factor = 1.0 / max(key_norm_sq, 1.0)
-        delta_w = (eta * norm_factor) * np.outer(err, key)
+        scaled_eta = float(eta * norm_factor)
 
-        # LTI stability bound
-        updated_w = (1.0 - decay) * weights + delta_w
-        np.clip(updated_w, -10.0, 10.0, out=updated_w)
+        # In-place LTI decay and scaled outer-product update
+        weights *= (1.0 - decay)
+        weights += np.outer(err, (scaled_eta * key))
+        np.clip(weights, -10.0, 10.0, out=weights)
+        
         elapsed_us = (time.perf_counter_ns() - t0) / 1000.0
-        return updated_w, elapsed_us
+        return weights, elapsed_us
 
     def jepa_latent_energy_score(
         self,

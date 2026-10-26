@@ -11,6 +11,18 @@ import z3
 # Process-level reentrant lock protecting Z3 C-API global main_ctx from concurrent thread collisions
 _Z3_PROCESS_LOCK = threading.RLock()
 
+# Pre-cached base evaluation environment with Z3 primitives
+_BASE_SAFE_ENV = {
+    "And": z3.And,
+    "Or": z3.Or,
+    "Not": z3.Not,
+    "Implies": z3.Implies,
+    "If": z3.If,
+    "Distinct": z3.Distinct,
+    "True": True,
+    "False": False,
+}
+
 import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -238,17 +250,6 @@ class UnsatCoreSolver:
             self._compiled_cache[expr_str] = compile(expr_str, "<z3_expr>", "eval")
 
         code_obj = self._compiled_cache[expr_str]
-
-        # Safe environment with Z3 primitives
-        safe_env = {
-            "And": z3.And,
-            "Or": z3.Or,
-            "Not": z3.Not,
-            "Implies": z3.Implies,
-            "If": z3.If,
-            "Distinct": z3.Distinct,
-            "True": True,
-            "False": False,
-        }
+        safe_env = dict(_BASE_SAFE_ENV)
         safe_env.update(sym_tab)
         return eval(code_obj, {"__builtins__": None}, safe_env)

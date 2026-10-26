@@ -56,31 +56,18 @@ class HomotopyManifoldEngine:
         if v_tgt is None:
             v_tgt = self.embed_proposition(target_prop)
 
-        t_steps = np.linspace(0.0, 1.0, num_steps)
-        path = []
-        curvatures = []
+        t_steps = np.linspace(0.0, 1.0, num_steps)[:, np.newaxis]
+        # Vectorized linear geodesic on Riemannian manifold
+        pt = (1.0 - t_steps) * v_src + t_steps * v_tgt
+        if perturbation_vector is not None:
+            pt += np.sin(np.pi * t_steps) * perturbation_vector[:self.dimension]
 
-        for t in t_steps:
-            # Linear geodesic with optional perturbation
-            pt = (1.0 - t) * v_src + t * v_tgt
-            if perturbation_vector is not None:
-                # Add sinusoidal boundary-preserving deformation
-                pt += np.sin(np.pi * t) * perturbation_vector[:self.dimension]
-
-            # Metric tensor g_ij proxy: local conformal factor based on vector norm
-            norm_pt = np.linalg.norm(pt)
-            # Ricci curvature scalar proxy: R = -nabla^2(ln(conformal))
-            # Singularities occur when norm_pt approaches zero (null boundary)
-            if norm_pt < 1e-6:
-                ricci_scalar = -999.9  # Metric collapse (topological hole)
-            else:
-                ricci_scalar = float(1.0 / (norm_pt ** 2) - 1.0)
-
-            path.append(pt)
-            curvatures.append(ricci_scalar)
+        # Vectorized metric tensor conformal norm & Ricci curvature scalar
+        norms = np.linalg.norm(pt, axis=1)
+        curvatures = np.where(norms < 1e-6, -999.9, (1.0 / (norms ** 2)) - 1.0)
 
         max_curvature = float(np.max(np.abs(curvatures)))
-        has_singularity = any(c < -self.curvature_tolerance for c in curvatures)
+        has_singularity = bool(np.any(curvatures < -self.curvature_tolerance))
 
         return {
             "source": source_prop,
