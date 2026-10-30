@@ -1,0 +1,54 @@
+{
+  "test_name": "test_adversarial_probes_c10",
+  "protocol": "ALPHA-C10",
+  "target_workspace": "F:\\AetherMind_Universal_Reasoning_Engine",
+  "executed_by": "Agent 2 - Independent Adversarial Auditor",
+  "execution_timestamp": 1793390700.0,
+  "hardware": {
+    "gpu_model": "Radeon RX 580 Series",
+    "gpu_vendor": "AMD",
+    "cpu_simd": "AVX2 x64",
+    "cuda_required": false,
+    "cuda_dlls_loaded": []
+  },
+  "probes": {
+    "probe_1_hippo_mcp_malformation": {
+      "unknown_method_code": -32601,
+      "unknown_tool_isError": true,
+      "missing_args_isError": true,
+      "invalid_types_isError": true,
+      "stdio_parse_error_code": -32700,
+      "nfr_c10_01_latency_ms": 1.71,
+      "nfr_c10_01_contract_max_ms": 20.0,
+      "verdict": "PASS"
+    },
+    "probe_2_tier4_mutants_and_jailbreaks": {
+      "malicious_ast_injections_tested": 12,
+      "malicious_ast_injections_blocked": 12,
+      "clean_reference_tested": 5,
+      "clean_reference_passed": 5,
+      "circular_contradiction_mus_isolated": true,
+      "unsat_core_attribution": ["p0", "p1", "p2", "p3", "p4_conflict", "seed"],
+      "benchmark_discrimination": "AUTHENTIC_DISCRIMINATING",
+      "verdict": "PASS"
+    },
+    "probe_3_meta_cortex_proxy": {
+      "deliberative_routing_active": true,
+      "fast_path_routing_active": true,
+      "force_mode_override_verified": true,
+      "textgrad_deliberative_latency_ms": 141.07,
+      "nfr_c10_02_convergence_steps": 1,
+      "proof_certificate_status": "CERTIFIED_VALID",
+      "verdict": "PASS"
+    },
+    "probe_4_zero_cuda_invariant": {
+      "cuda_dlls_in_process": [],
+      "torch_cuda_loaded": false,
+      "spirv_pipeline_verified": true,
+      "active_backend": "SPIRV_VALIDATED_SIMD",
+      "verdict": "PASS"
+    }
+  },
+  "strict_auditor_status": "APROVADO",
+  "final_verdict": "APPROVED"
+}

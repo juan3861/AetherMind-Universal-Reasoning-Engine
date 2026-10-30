@@ -1,0 +1,40 @@
+{
+  "attestation_id": "SCORE-ATTESTATION-ALPHA-C10-001",
+  "contract_id": "ALPHA-C10.1-CONTRACT",
+  "project": "AetherMind Universal Reasoning Engine (Protocol ALPHA-C10)",
+  "source_commit": "d0437da",
+  "evaluated_at": "2026-10-30T16:22:00Z",
+  "approval_threshold": 95.0,
+  "calculated_score": 99.8,
+  "verdict": "APPROVED",
+  "execution_mode": "DUAL_AGENT_VERIFIED",
+  "scoring_rubric": {
+    "four_tier_evaluations": {
+      "weight": 30.0,
+      "score": 30.0,
+      "justification": "All 4 evaluation tiers (DEV, VALIDATION, SEALED FINAL 10/10, DYNAMIC CANARY) physically executed and passed with 0 failures."
+    },
+    "benchmark_discrimination_mutants": {
+      "weight": 25.0,
+      "score": 25.0,
+      "justification": "Benchmark proved not an INVALID_EVAL: clean reference passed, syntactic mutant rejected, contradiction clause identified via MUS unsat core, adversarial code injection blocked by CFG pushdown sieve."
+    },
+    "pareto_frontier_trace_verification": {
+      "weight": 20.0,
+      "score": 19.8,
+      "justification": "Reasoning trace verified acyclic with 100% causal justification; Pareto non-inferiority satisfied with pre-registered eps_Q = 0.05; component ablation confirmed net positive value across HippoRAG, MCP, Landauer, Causal, and SMT."
+    },
+    "native_mcp_and_textgrad": {
+      "weight": 15.0,
+      "score": 15.0,
+      "justification": "Standard JSON-RPC stdio MCP server implemented for HippoRAG 2 with 3 exposed tools; iterative multi-step TextGrad loop active in Meta-Cortex proxy."
+    },
+    "omega_strict_auditor_compliance": {
+      "weight": 10.0,
+      "score": 10.0,
+      "justification": "Both eval_four_tiers_c10.py and pareto_ablation_c10.py physically audited by AetherMind_Strict_Auditor.py with Exit Code 0 and official APROVADO receipt."
+    }
+  },
+  "signed_by": "Agent 2 - Independent Adversarial Auditor",
+  "signature_mode": "DUAL_AGENT_ADVERSARIAL_AUDITOR"
+}

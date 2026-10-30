@@ -6,7 +6,7 @@ Meta-Cortex OpenAI-Compatible Reverse Proxy (OptiLLM & Meta-Cognitive Harness)
 import time
 import uuid
 import json
-from typing import Dict, List, Optional, Any, Union
+from typing import Dict, List, Optional, Any, Union, Tuple
 from fastapi import FastAPI, Request, HTTPException, BackgroundTasks
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -189,30 +189,68 @@ class MetaCortexProxy:
         return [w.strip(".,;:?!'\"()") for w in words if len(w) > 3][:5]
 
     async def _deliberative_reasoning_pipeline(self, prompt: str, memory_context: str):
-        """Executes deliberative reasoning with Z3 SMT and TextGrad optimization."""
-        # Check thermodynamic varentropy of prompt complexity
+        """Executes deliberative reasoning with Z3 SMT and TextGrad iterative optimization."""
+        # 1. Check thermodynamic varentropy of prompt complexity
         word_lengths = [float(len(w)) for w in prompt.split()]
         priors = [wl / sum(word_lengths) for wl in word_lengths] if word_lengths else [1.0]
         v_metrics = self.gear.compute_varentropy(priors)
 
-        # Formulate ProblemIR
-        problem = ProblemIR(
-            description=f"{prompt}\n{memory_context}",
-            variables={"solution_valid": VariableType.BOOLEAN},
-            premises=["solution_valid == True"],
-        )
+        # 2. Setup TextGrad computational text variable
+        cand_text = TextVariable(value=prompt, role_description="deliberative_candidate")
 
-        envelope = self.gear.infer_problem(problem)
+        # 3. Iterative Textual Gradient Descent (TGD) loop
+        max_tgd_steps = 3
+        current_step = 0
+        final_cert = None
+        envelope = None
+        tgd_traces = []
+
+        while current_step < max_tgd_steps:
+            current_step += 1
+            # Formulate ProblemIR with current candidate
+            problem = ProblemIR(
+                description=f"{cand_text.value}\n{memory_context}",
+                variables={"solution_valid": VariableType.BOOLEAN},
+                premises=["solution_valid == True"],
+            )
+
+            envelope = self.gear.infer_problem(problem)
+            final_cert = envelope.certificate
+
+            def evaluate_solution_loss(text: str) -> Tuple[float, str]:
+                if final_cert and final_cert.is_sound and final_cert.status in ("CONSISTENT", "CERTIFIED_VALID", "PROVED"):
+                    return 0.0, "Sound derivation certified."
+                else:
+                    culprits = getattr(final_cert, "unsat_core", []) or ["unknown_conflict"]
+                    trace = getattr(final_cert, "derivation_trace", []) or ["Constraint contradiction"]
+                    return 0.8, f"Conflict in {culprits}. Correction guidance: {trace[0]}"
+
+            loss_fn = TextualLoss(evaluate_solution_loss)
+            scalar_loss, gradient = loss_fn.compute(cand_text)
+            tgd_traces.append(f"TGD Step {current_step}: Loss={scalar_loss:.2f} | Grad: {gradient}")
+
+            if scalar_loss == 0.0:
+                break
+
+            # Apply textual backpropagation step
+            optimizer = TextualOptimizer([cand_text])
+            optimizer.step()
 
         response_text = (
-            f"Análise Deliberativa Concluída (Fase: {v_metrics.quadrant.value}).\n\n"
+            f"Análise Deliberativa Concluída (Fase: {v_metrics.quadrant.value}, TGD Steps: {current_step}).\n\n"
             f"Conclusões Certificadas:\n"
             + "\n".join([f"- {c}" for c in envelope.claims])
-            + f"\n\nCertificado Formal de Prova: {envelope.certificate.status} (Backend: {envelope.certificate.solver_backend})"
+            + f"\n\nCertificado Formal de Prova: {final_cert.status} (Backend: {final_cert.solver_backend})"
         )
-        reasoning_trace = f"Varentropy: H={v_metrics.entropy_h}, V={v_metrics.varentropy_v} | Solver: {envelope.certificate.solver_backend}"
+        if len(tgd_traces) > 1:
+            response_text += f"\n\nHistórico de Otimização TextGrad:\n" + "\n".join([f"- {t}" for t in tgd_traces])
 
-        return response_text, reasoning_trace, envelope.certificate
+        reasoning_trace = (
+            f"Varentropy: H={v_metrics.entropy_h:.3f}, V={v_metrics.varentropy_v:.3f} | "
+            f"TGD Steps: {current_step} | Solver: {final_cert.solver_backend}"
+        )
+
+        return response_text, reasoning_trace, final_cert
 
     async def _forward_upstream_or_fallback(self, req: ChatCompletionRequest, memory_context: str):
         """Forwards request to upstream LLM (llama.cpp/SGLang) or provides local fallback."""

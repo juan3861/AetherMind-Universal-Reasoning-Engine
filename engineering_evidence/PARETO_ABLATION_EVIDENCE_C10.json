@@ -1,0 +1,119 @@
+{
+  "timestamp": 1793388126.0812492,
+  "protocol": "ALPHA-C10",
+  "non_inferiority_epsilon_q": 0.05,
+  "results": [
+    {
+      "config_name": "FULL_META_CORTEX",
+      "ablated_modules": [],
+      "Q_quality": 1.0,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 237.69,
+      "C_peak_ram_mb": 0.1252,
+      "K_complexity_gears": 22,
+      "P_payload_bytes": 1151,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 10
+      }
+    },
+    {
+      "config_name": "ABLATED_NO_HIPPO",
+      "ablated_modules": [
+        "NO_HIPPO"
+      ],
+      "Q_quality": 0.9,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 188.83,
+      "C_peak_ram_mb": 0.1106,
+      "K_complexity_gears": 21,
+      "P_payload_bytes": 1008,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 9
+      }
+    },
+    {
+      "config_name": "ABLATED_NO_MCP",
+      "ablated_modules": [
+        "NO_MCP"
+      ],
+      "Q_quality": 0.9,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 209.39,
+      "C_peak_ram_mb": 0.1068,
+      "K_complexity_gears": 21,
+      "P_payload_bytes": 1053,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 9
+      }
+    },
+    {
+      "config_name": "ABLATED_NO_LANDAUER",
+      "ablated_modules": [
+        "NO_LANDAUER"
+      ],
+      "Q_quality": 0.9,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 207.13,
+      "C_peak_ram_mb": 0.0513,
+      "K_complexity_gears": 21,
+      "P_payload_bytes": 1089,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 9
+      }
+    },
+    {
+      "config_name": "ABLATED_NO_CAUSAL",
+      "ablated_modules": [
+        "NO_CAUSAL"
+      ],
+      "Q_quality": 0.9,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 63.46,
+      "C_peak_ram_mb": 0.1076,
+      "K_complexity_gears": 21,
+      "P_payload_bytes": 1007,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 9
+      }
+    },
+    {
+      "config_name": "ABLATED_MINIMAL_SMT_ONLY",
+      "ablated_modules": [
+        "NO_HIPPO",
+        "NO_MCP",
+        "NO_LANDAUER",
+        "NO_CAUSAL",
+        "NO_TITANS",
+        "NO_CPSAT",
+        "NO_AUTOPLAY"
+      ],
+      "Q_quality": 0.3,
+      "F_failure_rate": 0.0,
+      "L_latency_ms": 45.3,
+      "C_peak_ram_mb": 0.0143,
+      "K_complexity_gears": 15,
+      "P_payload_bytes": 192,
+      "trace_audit": {
+        "is_valid_trace": true,
+        "has_cycles": false,
+        "justification_coverage": 1.0,
+        "trace_depth": 3
+      }
+    }
+  ]
+}
