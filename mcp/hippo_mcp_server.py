@@ -84,8 +84,161 @@ class HippoMCPServer:
                     "type": "object",
                     "properties": {}
                 }
+            },
+            {
+                "name": "aether_optimize_code",
+                "description": "Optimize single-file or multi-file code across Python, C, C++, JS, Go, or Java using AetherMind ForgeCore + URE with economic attention headroom and empirical verification.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "code": {"type": "string", "description": "Source code to optimize (single-file mode)."},
+                        "lang": {"type": "string", "default": "python", "description": "Language: python, c, cpp, js, go, java."},
+                        "files_map": {"type": "object", "description": "Optional dict of {rel_path: source} for multi-file repo mode."},
+                        "entry_rel_path": {"type": "string", "description": "Entry file relative path for multi-file mode."}
+                    }
+                }
+            },
+            {
+                "name": "aether_verify_equivalence",
+                "description": "Prove mathematical equivalence between baseline and candidate C/C++/LLVM-IR/SIMD functions using Clang -O1 + mem2reg + LLVM-Z3 BitVec/FP/SIMD SMT Prover (v4).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "base_code": {"type": "string", "description": "Baseline C/C++ or LLVM IR source."},
+                        "cand_code": {"type": "string", "description": "Candidate C/C++ or LLVM IR source."},
+                        "lang": {"type": "string", "default": "cpp", "description": "cpp, c, or llvm_ir."},
+                        "func_name": {"type": "string", "description": "Target function name."}
+                    },
+                    "required": ["base_code", "cand_code"]
+                }
+            },
+            {
+                "name": "aether_solve_deliberative",
+                "description": "Solve mathematical, algorithmic, or logical questions via VerifiedSampler (CoT + PoT + Self-Repair), DeepConf vote, Hippocampal Thought Templates, and Titans Test-Time Training fast weights.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "question": {"type": "string", "description": "Problem statement or question."},
+                        "n_cot": {"type": "integer", "default": 4},
+                        "n_pot": {"type": "integer", "default": 2},
+                        "repair_rounds": {"type": "integer", "default": 1}
+                    },
+                    "required": ["question"]
+                }
+            },
+            {
+                "name": "aether_solve_cpsat_mus",
+                "description": "Solve combinatorial Min-Cost Assignment via OR-Tools CP-SAT or extract Z3 Minimal Unsatisfiable Subsets (MUS).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "cost_matrix": {
+                            "type": "array",
+                            "items": {"type": "array", "items": {"type": "integer"}},
+                            "description": "Square cost matrix for CP-SAT min-cost assignment."
+                        },
+                        "variables": {"type": "object", "description": "Z3 variables map {name: 'int'|'bool'|'real'} for MUS check."},
+                        "premises": {"type": "object", "description": "Named Z3 premises {name: expr} for consistency/MUS audit."}
+                    }
+                }
+            },
+            {
+                "name": "aether_causal_epistemic_audit",
+                "description": "Perform Pearl do-calculus causal refutation, Trans-Epistemic analogical mapping, or Probabilistic Datalog fixpoint inference.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "query_claim": {"type": "string"},
+                        "cause_node": {"type": "string"},
+                        "effect_node": {"type": "string"},
+                        "facts": {"type": "array", "items": {"type": "object"}},
+                        "rules": {"type": "array", "items": {"type": "object"}},
+                        "semiring": {"type": "string", "default": "probabilistic"}
+                    }
+                }
+            },
+            {
+                "name": "aether_governance_verify",
+                "description": "Sign or verify an artifact/manifest certificate using RFC 8785 JCS canonicalization and Pure-Python RFC 8032 Ed25519.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "payload": {"type": "object", "description": "JSON payload to canonicalize and sign."},
+                        "certificate": {"type": "object", "description": "Existing signed certificate to verify (fail-closed)."}
+                    }
+                }
+            },
+            {
+                "name": "aether_dual_smt_prove",
+                "description": "Verify arithmetic/boolean entailment simultaneously across Microsoft Z3 and Stanford/Iowa CVC5 independent SMT solvers.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "variables": {"type": "object"},
+                        "premises": {"type": "array", "items": {"type": "string"}},
+                        "conclusion": {"type": "string"}
+                    },
+                    "required": ["variables", "premises", "conclusion"]
+                }
+            },
+            {
+                "name": "aether_eqsat_simplify",
+                "description": "Run E-Graph Equality Saturation (egraphs-good/egglog Rust engine) to simplify or prove equivalence of algebraic/bitwise expressions.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "expr": {"type": "string"},
+                        "target_expr": {"type": "string"}
+                    },
+                    "required": ["expr"]
+                }
+            },
+            {
+                "name": "aether_industrial_or_solve",
+                "description": "Solve Answer Set Programming (Clingo), LP/MILP (HiGHS), or Conic QP (Clarabel).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "solver": {"type": "string", "description": "clingo | highs | clarabel"},
+                        "program": {"type": "string"},
+                        "c": {"type": "array"},
+                        "A_ub": {"type": "array"},
+                        "b_ub": {"type": "array"}
+                    },
+                    "required": ["solver"]
+                }
+            },
+            {
+                "name": "aether_polyglot_cst_analyze",
+                "description": "Analyze CST structure via Tree-sitter (Python, C, C++, JS, TS, Go, Java, Rust) or execute LibCST lossless rename.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "code": {"type": "string"},
+                        "lang": {"type": "string", "default": "python"},
+                        "rename_old": {"type": "string"},
+                        "rename_new": {"type": "string"}
+                    },
+                    "required": ["code"]
+                }
+            },
+            {
+                "name": "aether_merkle_trajectory_audit",
+                "description": "Audit the cryptographic SHA-256 Merkle integrity of stored ForgeCore reasoning trajectories (GAP-09).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "storage_dir": {"type": "string", "description": "Optional trajectory store directory."}
+                    }
+                }
             }
         ]
+
+    def _get_reasoning_module(self) -> Any:
+        if not hasattr(self, "_reasoning_mod") or self._reasoning_mod is None:
+            from reasoning_api import ReasoningModule
+            self._reasoning_mod = ReasoningModule()
+        return self._reasoning_mod
 
     def handle_request(self, request: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Processes a single JSON-RPC 2.0 request."""
@@ -202,6 +355,226 @@ class HippoMCPServer:
                     }
                 }
 
+            elif tool_name == "aether_optimize_code":
+                mod = self._get_reasoning_module()
+                if args.get("files_map") and args.get("entry_rel_path"):
+                    res = mod.optimize_multi_file_repo(
+                        files_map=dict(args["files_map"]),
+                        entry_rel_path=str(args["entry_rel_path"]),
+                    )
+                else:
+                    res = mod.optimize(
+                        str(args.get("code", "")),
+                        lang=str(args.get("lang", "python")),
+                    )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_verify_equivalence":
+                lang = str(args.get("lang", "cpp")).lower()
+                if lang == "llvm_ir":
+                    if r"F:\tools\forge_core" not in sys.path:
+                        sys.path.insert(0, r"F:\tools\forge_core")
+                    from llvm_z3_prover import LLVMZ3Prover
+                    res = LLVMZ3Prover.prove_ir_equivalence(
+                        str(args.get("base_code", "")),
+                        str(args.get("cand_code", "")),
+                        func_name=args.get("func_name"),
+                    )
+                else:
+                    mod = self._get_reasoning_module()
+                    res = mod.verify_native_c_cpp(
+                        base_code=str(args.get("base_code", "")),
+                        cand_code=str(args.get("cand_code", "")),
+                        lang=lang,
+                        func_name=args.get("func_name"),
+                    )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_solve_deliberative":
+                mod = self._get_reasoning_module()
+                res = mod.solve_deliberative(
+                    question=str(args.get("question", "")),
+                    n_cot=int(args.get("n_cot", 4)),
+                    n_pot=int(args.get("n_pot", 2)),
+                    repair_rounds=int(args.get("repair_rounds", 1)),
+                )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_solve_cpsat_mus":
+                mod = self._get_reasoning_module()
+                if "cost_matrix" in args and args["cost_matrix"]:
+                    res = mod.solve_combinatorial_cpsat(args["cost_matrix"])
+                else:
+                    res = mod.verify_consistency(
+                        variables=dict(args.get("variables") or {}),
+                        premises=dict(args.get("premises") or {}),
+                    )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_causal_epistemic_audit":
+                mod = self._get_reasoning_module()
+                if "facts" in args and "rules" in args:
+                    res = mod.infer_probabilistic_datalog(
+                        facts=list(args.get("facts") or []),
+                        rules=list(args.get("rules") or []),
+                        semiring=str(args.get("semiring", "probabilistic")),
+                    )
+                else:
+                    res = mod.reason_transepistemic(
+                        query_claim=args.get("query_claim"),
+                        cause_node=args.get("cause_node"),
+                        effect_node=args.get("effect_node"),
+                    )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_governance_verify":
+                if r"F:\tools\forge_core" not in sys.path:
+                    sys.path.insert(0, r"F:\tools\forge_core")
+                from cryptographic_governance import ManifestIntegrityGuard
+                if "certificate" in args and isinstance(args["certificate"], dict):
+                    res = ManifestIntegrityGuard.verify_certificate(args["certificate"])
+                else:
+                    mod = self._get_reasoning_module()
+                    res = mod.sign_and_verify_governance(dict(args.get("payload") or args))
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_dual_smt_prove":
+                mod = self._get_reasoning_module()
+                res = mod.prove_dual_smt(
+                    variables=dict(args.get("variables") or {}),
+                    premises=list(args.get("premises") or []),
+                    conclusion=str(args.get("conclusion") or "True"),
+                )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_eqsat_simplify":
+                mod = self._get_reasoning_module()
+                res = mod.eqsat_simplify(
+                    expr=str(args.get("expr") or "0"),
+                    target_expr=args.get("target_expr"),
+                )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_industrial_or_solve":
+                mod = self._get_reasoning_module()
+                slv = str(args.get("solver") or "clingo").lower()
+                if slv == "highs":
+                    res = mod.solve_milp_highs(
+                        c=list(args.get("c") or []),
+                        A_ub=list(args.get("A_ub") or []),
+                        b_ub=list(args.get("b_ub") or []),
+                        integrality=args.get("integrality"),
+                        maximize=bool(args.get("maximize", False)),
+                    )
+                elif slv == "clarabel":
+                    res = mod.solve_qp_clarabel(
+                        P_dense=list(args.get("P_dense") or []),
+                        q=list(args.get("q") or []),
+                        A_dense=list(args.get("A_dense") or []),
+                        b=list(args.get("b") or []),
+                        num_eq=int(args.get("num_eq", 0)),
+                    )
+                else:
+                    res = mod.solve_asp_clingo(str(args.get("program") or ""))
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_polyglot_cst_analyze":
+                mod = self._get_reasoning_module()
+                if args.get("rename_old") and args.get("rename_new"):
+                    res = mod.refactor_libcst_rename(
+                        str(args.get("code") or ""),
+                        str(args["rename_old"]),
+                        str(args["rename_new"]),
+                    )
+                else:
+                    res = mod.analyze_polyglot_cst(
+                        str(args.get("code") or ""),
+                        lang=str(args.get("lang") or "python"),
+                    )
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
+            elif tool_name == "aether_merkle_trajectory_audit":
+                mod = self._get_reasoning_module()
+                res = mod.audit_merkle_trajectories(storage_dir=args.get("storage_dir"))
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": json.dumps(res, indent=2)}],
+                        "isError": False
+                    }
+                }
+
             else:
                 return {
                     "jsonrpc": "2.0",
@@ -258,7 +631,7 @@ def run_self_test() -> bool:
     
     # Test 2: tools/list
     tools_res = server.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
-    assert len(tools_res["result"]["tools"]) == 3
+    assert len(tools_res["result"]["tools"]) >= 13
     
     # Test 3: ingest
     ingest_res = server.handle_request({
@@ -308,10 +681,14 @@ def run_self_test() -> bool:
     return True
 
 
-if __name__ == "__main__":
+def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "--test":
         success = run_self_test()
-        sys.exit(0 if success else 1)
-    else:
-        server = HippoMCPServer()
-        server.run_stdio_loop()
+        return 0 if success else 1
+    server = HippoMCPServer()
+    server.run_stdio_loop()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

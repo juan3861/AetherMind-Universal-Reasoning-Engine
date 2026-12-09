@@ -104,3 +104,65 @@ class TitansTTTMemory:
             "duration_us": round(duration_us, 2),
             "memory_norm": float(np.linalg.norm(self.M)),
         }
+
+    def save_state(self, path: Optional[str] = None) -> str:
+        """Persists fast-weight matrix M, velocity and surprise history atomically to disk."""
+        import json
+        import os
+        from pathlib import Path
+
+        target = Path(path or r"F:\tools\forge_core\.memory\titans_fast_weights.npz")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp_npz = target.with_name(target.stem + "_tmp.npz")
+        np.savez(
+            str(tmp_npz),
+            M=self.M,
+            velocity=self.velocity,
+            meta=np.array([json.dumps({
+                "dim": self.dim,
+                "lr": self.lr,
+                "momentum": self.momentum,
+                "weight_decay": self.weight_decay,
+                "surprise_threshold": self.surprise_threshold,
+                "surprise_history": self.surprise_history[-100:],
+            })]),
+        )
+        os.replace(str(tmp_npz), str(target))
+        self._persisted_path = str(target)
+        return str(target)
+
+    def load_state(self, path: Optional[str] = None) -> bool:
+        """Loads persisted fast-weight matrix M and metadata from disk if present."""
+        import json
+        from pathlib import Path
+
+        target = Path(path or r"F:\tools\forge_core\.memory\titans_fast_weights.npz")
+        if not target.exists():
+            return False
+        try:
+            with np.load(str(target), allow_pickle=False) as data:
+                m_arr = data["M"]
+                v_arr = data["velocity"]
+                if m_arr.shape == (self.dim, self.dim):
+                    self.M = m_arr.astype(np.float32)
+                    self.velocity = v_arr.astype(np.float32)
+                if "meta" in data and len(data["meta"]) > 0:
+                    meta = json.loads(str(data["meta"][0]))
+                    self.surprise_history = list(meta.get("surprise_history", []))
+            self._persisted_path = str(target)
+            return True
+        except Exception:
+            return False
+
+    def backend_capability(self) -> Dict[str, Any]:
+        from pathlib import Path
+        p = Path(getattr(self, "_persisted_path", r"F:\tools\forge_core\.memory\titans_fast_weights.npz"))
+        return {
+            "module": "TitansTTTMemory",
+            "mode": "numpy_fast_weights_persistent",
+            "dim": self.dim,
+            "memory_norm": round(float(np.linalg.norm(self.M)), 6),
+            "surprise_events": len(self.surprise_history),
+            "persisted_on_disk": p.exists(),
+            "weights_path": str(p),
+        }

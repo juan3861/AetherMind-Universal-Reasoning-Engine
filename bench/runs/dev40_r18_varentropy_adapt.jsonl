@@ -1,0 +1,16 @@
+{"idx": 2569, "gold": "9", "ans": "9", "ok": true, "trig": false, "tally": {"9": 6.04}}
+{"idx": 2727, "gold": "30", "ans": "30", "ok": true, "trig": true, "tally": {"30": 4.92}}
+{"idx": 3305, "gold": "1600", "ans": "1600", "ok": true, "trig": false, "tally": {"1600": 4.66}}
+{"idx": 6425, "gold": "14", "ans": "14", "ok": true, "trig": false, "tally": {"14": 3.921}}
+{"idx": 6984, "gold": "30", "ans": "30", "ok": true, "trig": false, "tally": {"30": 3.22}}
+{"idx": 6130, "gold": "10", "ans": "10", "ok": true, "trig": false, "tally": {"10": 5.8}}
+{"idx": 1679, "gold": "100000", "ans": "100000", "ok": true, "trig": false, "tally": {"100000": 3.77}}
+{"idx": 3197, "gold": "8", "ans": "8", "ok": true, "trig": false, "tally": {"8": 5.51}}
+{"idx": 3574, "gold": "72", "ans": "42", "ok": false, "trig": true, "tally": {"42": 1.67, "30": 1.67, "72": 1.59}}
+{"idx": 5541, "gold": "10", "ans": "50", "ok": false, "trig": true, "tally": {"50": 2.94, "10": 1.64, "62": 1.51, "64/5": 0.013}}
+{"idx": 5042, "gold": "27", "ans": "27", "ok": true, "trig": false, "tally": {"27": 6.04}}
+{"idx": 6402, "gold": "5", "ans": "5", "ok": true, "trig": true, "tally": {"5": 2.75, "20": 1.51, "15": 1.43}}
+{"idx": 1278, "gold": "632", "ans": "632", "ok": true, "trig": true, "tally": {"632": 6.86, "320": 1.51}}
+{"idx": 2598, "gold": "20", "ans": "20", "ok": true, "trig": false, "tally": {"20": 5.28}}
+{"idx": 5182, "gold": "60", "ans": null, "ok": false, "trig": true, "tally": {}}
+{"idx": 1193, "gold": "68", "ans": "68", "ok": true, "trig": false, "tally": {"68": 4.14}}

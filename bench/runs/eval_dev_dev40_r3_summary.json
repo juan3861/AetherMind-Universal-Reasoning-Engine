@@ -1,0 +1,103 @@
+{
+  "header": "=== GSM8K dev n=40 tag=dev40_r3 K=6 ===",
+  "summary": {
+    "M0 greedy CoT (baseline)": {
+      "correct": 27,
+      "n": 40,
+      "acc": 0.675,
+      "ci95": [
+        0.52017458088898,
+        0.7991568303733828
+      ],
+      "avg_tokens": 662.275,
+      "wins_vs_base": 0,
+      "losses_vs_base": 0,
+      "p_vs_base": 1.0
+    },
+    "M1 SC plain vote cot6": {
+      "correct": 34,
+      "n": 40,
+      "acc": 0.85,
+      "ci95": [
+        0.7092737396097997,
+        0.9293890829149257
+      ],
+      "avg_tokens": 4814.575,
+      "wins_vs_base": 8,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0390625
+    },
+    "M2 SC plain vote cot12": {
+      "correct": 34,
+      "n": 40,
+      "acc": 0.85,
+      "ci95": [
+        0.7092737396097997,
+        0.9293890829149257
+      ],
+      "avg_tokens": 4814.575,
+      "wins_vs_base": 8,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0390625
+    },
+    "P1 verified vote cot6 (StepVerifier)": {
+      "correct": 34,
+      "n": 40,
+      "acc": 0.85,
+      "ci95": [
+        0.7092737396097997,
+        0.9293890829149257
+      ],
+      "avg_tokens": 4814.575,
+      "wins_vs_base": 8,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0390625
+    },
+    "P2 PoT sieve+exec vote pot6": {
+      "correct": 0,
+      "n": 40,
+      "acc": 0.0,
+      "ci95": [
+        -6.330876522670002e-18,
+        0.08762453925039232
+      ],
+      "avg_tokens": 0.0,
+      "wins_vs_base": 0,
+      "losses_vs_base": 27,
+      "p_vs_base": 1.4901161193847656e-08
+    },
+    "P3 verified cot6+pot6": {
+      "correct": 34,
+      "n": 40,
+      "acc": 0.85,
+      "ci95": [
+        0.7092737396097997,
+        0.9293890829149257
+      ],
+      "avg_tokens": 4814.575,
+      "wins_vs_base": 8,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0390625
+    },
+    "M3 control plain cot6+pot6": {
+      "correct": 34,
+      "n": 40,
+      "acc": 0.85,
+      "ci95": [
+        0.7092737396097997,
+        0.9293890829149257
+      ],
+      "avg_tokens": 4814.575,
+      "wins_vs_base": 8,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0390625
+    }
+  },
+  "weights": {
+    "pot_ok": 0.2,
+    "cot_clean": 1.15,
+    "cot_unchecked": 1.0,
+    "cot_failed": 0.15,
+    "repaired_clean": 1.0
+  }
+}

@@ -1,0 +1,40 @@
+{"idx": 2569, "gold": "9", "ans": "9", "ok": true, "tally": {"9": 7.69}, "trace": ["from_r3_cache"], "cand_answers": ["9", "9", "9", "9", "9", "9"]}
+{"idx": 2727, "gold": "30", "ans": "30", "ok": true, "tally": {"30": 3.99}, "trace": ["from_r3_cache"], "cand_answers": ["4", "30", null, "30", "30", "30"]}
+{"idx": 3305, "gold": "1600", "ans": "1600", "ok": true, "tally": {"1600": 6.3}, "trace": ["from_r3_cache"], "cand_answers": ["1600", "1600", "1600", "1600", "1600", "1600"]}
+{"idx": 6425, "gold": "14", "ans": "14", "ok": true, "tally": {"14": 7.1}, "trace": ["from_r3_cache"], "cand_answers": ["14", "14", "14", "14", "14", "14"]}
+{"idx": 6984, "gold": "30", "ans": "30", "ok": true, "tally": {"30": 4.94}, "trace": ["from_r3_cache"], "cand_answers": ["30", "30", "30", "30", "30", "30"]}
+{"idx": 6130, "gold": "10", "ans": "10", "ok": true, "tally": {"10": 2.18}, "trace": ["from_r3_cache"], "cand_answers": ["10", "10", "10", "10", "10", "10"]}
+{"idx": 1679, "gold": "100000", "ans": "100000", "ok": true, "tally": {"100000": 6.03}, "trace": ["from_r3_cache"], "cand_answers": [null, "100000", "100000", "100000", "100000", "100000"]}
+{"idx": 3197, "gold": "8", "ans": "8", "ok": true, "tally": {"8": 7.07}, "trace": ["from_r3_cache"], "cand_answers": ["8", "8", "8", "8", "8", "8"]}
+{"idx": 3574, "gold": "72", "ans": "72", "ok": true, "tally": {"72": 1.59, "120": 0.95}, "trace": ["from_r3_cache"], "cand_answers": [null, null, "60", "72", "120", "120"]}
+{"idx": 5541, "gold": "10", "ans": "10", "ok": true, "tally": {"10": 3.26, "50": 2.94}, "trace": ["from_r3_cache"], "cand_answers": ["10", "50", null, "50", null, "10"]}
+{"idx": 5042, "gold": "27", "ans": "27", "ok": true, "tally": {"27": 7.6}, "trace": ["from_r3_cache"], "cand_answers": ["27", "27", "27", "27", "27", "27"]}
+{"idx": 6402, "gold": "5", "ans": "5", "ok": true, "tally": {"5": 2.45}, "trace": ["from_r3_cache"], "cand_answers": ["5", null, "5", null, "5", "5"]}
+{"idx": 1278, "gold": "632", "ans": "632", "ok": true, "tally": {"632": 4.53, "320": 1.51}, "trace": ["from_r3_cache"], "cand_answers": ["632", null, "320", "632", null, "632"]}
+{"idx": 2598, "gold": "20", "ans": "20", "ok": true, "tally": {"20": 6.78}, "trace": ["from_r3_cache"], "cand_answers": ["20", "20", "20", "20", "20", "20"]}
+{"idx": 5182, "gold": "60", "ans": "4167/100", "ok": false, "tally": {"4167/100": 1.67}, "trace": ["from_r3_cache", "plansearch_nothink dt=28.3s"], "cand_answers": ["4167/100", "4167/100", "3", "4167/100", "4167/100", "135"]}
+{"idx": 1193, "gold": "68", "ans": "68", "ok": true, "tally": {"68": 7.4}, "trace": ["from_r3_cache"], "cand_answers": ["68", "68", "68", "68", "68", "68"]}
+{"idx": 519, "gold": "468", "ans": "468", "ok": true, "tally": {"468": 3.84}, "trace": ["from_r3_cache"], "cand_answers": ["468", "468", "468", "468", "468", null]}
+{"idx": 1327, "gold": "250", "ans": "180", "ok": false, "tally": {"180": 3.3, "110": 3.02}, "trace": ["from_r3_cache", "plansearch_nothink dt=14.62s"], "cand_answers": ["110", "180", "180", "180", "110", "180"]}
+{"idx": 1459, "gold": "35", "ans": "35", "ok": true, "tally": {"35": 2.25, "105/4": 0.75}, "trace": ["from_r3_cache"], "cand_answers": ["35", "35", "35", null, "35", "105/4"]}
+{"idx": 130, "gold": "55", "ans": "55", "ok": true, "tally": {"55": 5.08}, "trace": ["from_r3_cache"], "cand_answers": ["55", "55", "55", "55", "55", "55"]}
+{"idx": 5524, "gold": "200", "ans": "200", "ok": true, "tally": {"200": 6.32}, "trace": ["from_r3_cache"], "cand_answers": ["200", "200", "200", "200", "200", "200"]}
+{"idx": 5502, "gold": "240", "ans": "240", "ok": true, "tally": {"240": 2.94, "120": 2.86}, "trace": ["from_r3_cache"], "cand_answers": ["120", "120", null, "240", "240", "120"]}
+{"idx": 5318, "gold": "360", "ans": "360", "ok": true, "tally": {"360": 6.35}, "trace": ["from_r3_cache"], "cand_answers": ["360", "360", "360", "360", "360", "360"]}
+{"idx": 1751, "gold": "10", "ans": "10", "ok": true, "tally": {"10": 6.85}, "trace": ["from_r3_cache"], "cand_answers": ["10", "10", "10", "10", "10", "10"]}
+{"idx": 2665, "gold": "30", "ans": "30", "ok": true, "tally": {"30": 3.03}, "trace": ["from_r3_cache"], "cand_answers": ["30", "30", "30", "30", "2", "30"]}
+{"idx": 1992, "gold": "150000", "ans": "300000", "ok": false, "tally": {"300000": 9.38}, "trace": ["from_r3_cache"], "cand_answers": ["300000", "300000", "300000", "300000", "300000", "300000"]}
+{"idx": 5336, "gold": "10", "ans": "10", "ok": true, "tally": {"10": 6.09}, "trace": ["from_r3_cache"], "cand_answers": ["10", "10", "10", "10", "10", "10"]}
+{"idx": 5193, "gold": "21", "ans": "21", "ok": true, "tally": {"21": 4.65, "17": 0.9}, "trace": ["from_r3_cache"], "cand_answers": ["21", "21", "21", "21", "17", "21"]}
+{"idx": 3073, "gold": "5", "ans": "5", "ok": true, "tally": {"5": 4.05}, "trace": ["from_r3_cache"], "cand_answers": ["5", "5", "5", "5", "5", "5"]}
+{"idx": 5614, "gold": "128", "ans": "935", "ok": false, "tally": {"935": 1.67, "32": 1.59, "3077/50": 1.51, "25": 0.75, "20": 0.75}, "trace": ["from_r3_cache", "plansearch_nothink dt=20.65s"], "cand_answers": ["25", "935", "3077/50", "320", "20", "32"]}
+{"idx": 5428, "gold": "40", "ans": "40", "ok": true, "tally": {"40": 6.76}, "trace": ["from_r3_cache"], "cand_answers": ["40", "40", "40", "40", "40", "40"]}
+{"idx": 3198, "gold": "52", "ans": "52", "ok": true, "tally": {"52": 4.06}, "trace": ["from_r3_cache"], "cand_answers": ["52", "52", "52", null, "52", null]}
+{"idx": 6899, "gold": "11", "ans": "11", "ok": true, "tally": {"11": 4.58}, "trace": ["from_r3_cache"], "cand_answers": [null, "11", "11", "11", "11", "11"]}
+{"idx": 6143, "gold": "120", "ans": "120", "ok": true, "tally": {"120": 6.08}, "trace": ["from_r3_cache"], "cand_answers": ["120", "120", "120", "120", "120", "120"]}
+{"idx": 216, "gold": "30", "ans": "30", "ok": true, "tally": {"30": 4.43}, "trace": ["from_r3_cache"], "cand_answers": ["30", "30", null, "30", "30", "30"]}
+{"idx": 5252, "gold": "6", "ans": "6", "ok": true, "tally": {"6": 3.34, "24": 1.67}, "trace": ["from_r3_cache"], "cand_answers": ["6", "24", "6", null, "6", null]}
+{"idx": 5446, "gold": "2", "ans": "2", "ok": true, "tally": {"2": 0.9}, "trace": ["from_r3_cache"], "cand_answers": [null, null, null, null, "2", null]}
+{"idx": 2550, "gold": "10", "ans": "10", "ok": true, "tally": {"10": 5.26}, "trace": ["from_r3_cache"], "cand_answers": ["10", "10", "10", "10", "10", "10"]}
+{"idx": 5040, "gold": "140", "ans": "140", "ok": true, "tally": {"140": 7.43}, "trace": ["from_r3_cache"], "cand_answers": ["140", "140", "140", "140", "140", "140"]}
+{"idx": 6890, "gold": "23", "ans": "23", "ok": true, "tally": {"23": 4.34}, "trace": ["from_r3_cache"], "cand_answers": ["23", "23", null, "23", "23", "23"]}

@@ -84,11 +84,10 @@ class VulkanRadeonHardwareDetector:
         except Exception:
             info["driver_status"] = "Unknown"
 
-        # Determine best available backend
-        if info["driver_status"] == "OK" and info["vulkan_runtime_present"]:
-            info["recommended_backend"] = "VULKAN_DIRECT"
-        elif info["vulkan_sdk_present"]:
-            info["recommended_backend"] = "SPIRV_VALIDATED_SIMD"
+        # Determine best available backend HONESTLY (compute executes in NumPy/AVX2 SIMD kernels;
+        # SPIR-V glslc compiles validation bytecode only unless a GPU queue dispatcher is attached)
+        if info["vulkan_sdk_present"] and info["vulkan_runtime_present"]:
+            info["recommended_backend"] = "CPU_SIMD_AVX2_WITH_SPIRV_PROBE"
         else:
             info["recommended_backend"] = "CPU_SIMD_AVX2"
 
@@ -136,9 +135,13 @@ class SpirvShaderCompiler:
         return None
 
     def get_varentropy_shader_source(self) -> str:
-        """GLSL 450 compute shader for parallel Entropy and Varentropy calculation."""
+        """GLSL 450 compute shader for parallel Log-Sum-Exp Entropy and Varentropy reduction."""
         return """#version 450
 layout(local_size_x = 256) in;
+
+layout(push_constant) uniform PushParams {
+    uint count;
+} pc;
 
 layout(std430, binding = 0) readonly buffer LogitsIn {
     float logits[];
@@ -149,19 +152,88 @@ layout(std430, binding = 1) writeonly buffer MetricsOut {
     float varentropy;
 };
 
-shared float shared_h[256];
-shared float shared_v[256];
+shared float s_buf[256];
 
 void main() {
     uint tid = gl_LocalInvocationID.x;
-    uint gid = gl_GlobalInvocationID.x;
-    
-    // Thread reduction for Shannon Entropy & Varentropy
-    shared_h[tid] = 0.0;
-    shared_v[tid] = 0.0;
+    uint n = pc.count;
+
+    // 1. Parallel Max Reduction
+    float l_max = -3.402823466e+38;
+    for (uint i = tid; i < n; i += 256u) {
+        l_max = max(l_max, logits[i]);
+    }
+    s_buf[tid] = l_max;
     barrier();
-    
-    // In-memory reduction logic
+    for (uint s = 128u; s > 0u; s >>= 1u) {
+        if (tid < s) {
+            s_buf[tid] = max(s_buf[tid], s_buf[tid + s]);
+        }
+        barrier();
+    }
+    float max_val = s_buf[0];
+    barrier();
+
+    // 2. Parallel Sum-Exp Reduction
+    float l_sum = 0.0;
+    for (uint i = tid; i < n; i += 256u) {
+        l_sum += exp(logits[i] - max_val);
+    }
+    s_buf[tid] = l_sum;
+    barrier();
+    for (uint s = 128u; s > 0u; s >>= 1u) {
+        if (tid < s) {
+            s_buf[tid] += s_buf[tid + s];
+        }
+        barrier();
+    }
+    float sum_exp = max(s_buf[0], 1e-20);
+    float log_sum = log(sum_exp);
+    float inv_sum = 1.0 / sum_exp;
+    const float INV_LN2 = 1.4426950408889634;
+    barrier();
+
+    // 3. Parallel Shannon Entropy (H = sum p_i * s_i)
+    float l_h = 0.0;
+    for (uint i = tid; i < n; i += 256u) {
+        float z = logits[i] - max_val;
+        float p = exp(z) * inv_sum;
+        float surp = (log_sum - z) * INV_LN2;
+        l_h += p * surp;
+    }
+    s_buf[tid] = l_h;
+    barrier();
+    for (uint s = 128u; s > 0u; s >>= 1u) {
+        if (tid < s) {
+            s_buf[tid] += s_buf[tid + s];
+        }
+        barrier();
+    }
+    float H = s_buf[0];
+    barrier();
+
+    // 4. Parallel Two-Pass Varentropy (V = sum p_i * (s_i - H)^2)
+    float l_v = 0.0;
+    for (uint i = tid; i < n; i += 256u) {
+        float z = logits[i] - max_val;
+        float p = exp(z) * inv_sum;
+        float surp = (log_sum - z) * INV_LN2;
+        float d = surp - H;
+        l_v += p * d * d;
+    }
+    s_buf[tid] = l_v;
+    barrier();
+    for (uint s = 128u; s > 0u; s >>= 1u) {
+        if (tid < s) {
+            s_buf[tid] += s_buf[tid + s];
+        }
+        barrier();
+    }
+
+    if (tid == 0u) {
+        entropy = H;
+        varentropy = s_buf[0];
+    }
 }
 """
 
@@ -193,15 +265,24 @@ class VulkanRadeonComputeEngine:
     """
     High-Performance Hardware-Aware Reasoning Compute Engine.
     Executes core tensor and reasoning operations with:
-    1. Vulkan SPIR-V compilation and bytecode verification.
-    2. Zero-Copy C-contiguous memory structures.
-    3. Resilient AVX2/SIMD acceleration requiring ZERO CUDA.
+    1. Native Vulkan SPIR-V GPU compute dispatch via compiled `vulkan_spirv_bridge.dll` (zero CUDA).
+    2. Real-time verification of SPIR-V bytecode via Vulkan SDK `glslc.exe`.
+    3. Resilient AVX2/SIMD fallback if hardware GPU queue rejects dispatch.
     """
+    _cached_gpu_probe_error: Optional[str] = None
+    _cached_vk_lib: Any = None
+    _cached_vk_device: str = ""
+    _cached_vk_ok: bool = False
+
     def __init__(self, force_simd: bool = False):
         self.hw_info = VulkanRadeonHardwareDetector.detect_hardware()
         self.compiler = SpirvShaderCompiler(glslc_path=self.hw_info.get("glslc_path"))
         self.force_simd = force_simd
         self.is_spirv_ready = False
+        self.gpu_dispatch_live = False
+        self.gpu_dispatch_device = ""
+        self.gpu_dispatch_error = ""
+        self._vk_lib = None
 
         # Pre-compile reasoning shaders to verify pipeline integrity
         v_spv = self.compiler.compile_glsl_to_spirv(
@@ -211,21 +292,127 @@ class VulkanRadeonComputeEngine:
             "titans_weights", self.compiler.get_titans_fast_weights_shader_source()
         )
         self.is_spirv_ready = (v_spv is not None and t_spv is not None)
+        if not force_simd and v_spv is not None:
+            if VulkanRadeonComputeEngine._cached_vk_ok:
+                self._vk_lib = VulkanRadeonComputeEngine._cached_vk_lib
+                self.gpu_dispatch_live = True
+                self.gpu_dispatch_device = VulkanRadeonComputeEngine._cached_vk_device
+                self.hw_info["gpu_model"] = self.gpu_dispatch_device or self.hw_info.get("gpu_model", "AMD Radeon")
+                self.hw_info["recommended_backend"] = "VULKAN_SPIRV_GPU_LIVE"
+            elif VulkanRadeonComputeEngine._cached_gpu_probe_error is not None:
+                self.gpu_dispatch_error = VulkanRadeonComputeEngine._cached_gpu_probe_error
+            else:
+                self._init_native_vulkan_dispatcher(v_spv)
+
+    def _init_native_vulkan_dispatcher(self, v_spv: bytes) -> None:
+        import ctypes
+        from pathlib import Path
+
+        acc_dir = Path(__file__).resolve().parent
+        cpp_path = acc_dir / "vulkan_spirv_bridge.cpp"
+        dll_path = acc_dir / "vulkan_spirv_bridge.dll"
+        vk_inc = Path(r"C:\VulkanSDK\1.4.341.1\Include")
+        vk_lib = Path(r"C:\VulkanSDK\1.4.341.1\Lib\vulkan-1.lib")
+        clang_exe = Path(r"F:\tools\llvm-mingw-20260922-ucrt-x86_64\bin\clang++.exe")
+
+        try:
+            if hasattr(os, "add_dll_directory") and clang_exe.parent.exists():
+                os.add_dll_directory(str(clang_exe.parent))
+            if cpp_path.exists() and vk_inc.exists() and vk_lib.exists() and clang_exe.exists():
+                if not dll_path.exists() or cpp_path.stat().st_mtime > dll_path.stat().st_mtime:
+                    cmd = [
+                        str(clang_exe),
+                        "-O3",
+                        "-std=c++17",
+                        "-shared",
+                        "-static-libgcc",
+                        "-static-libstdc++",
+                        str(cpp_path),
+                        f"-I{vk_inc}",
+                        str(vk_lib),
+                        "-o",
+                        str(dll_path),
+                    ]
+                    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+                    if proc.returncode != 0:
+                        self.gpu_dispatch_error = f"compile_failed: {proc.stderr[:240]}"
+                        VulkanRadeonComputeEngine._cached_gpu_probe_error = self.gpu_dispatch_error
+                        return
+            if not dll_path.exists():
+                self.gpu_dispatch_error = "vulkan_spirv_bridge.dll_missing"
+                VulkanRadeonComputeEngine._cached_gpu_probe_error = self.gpu_dispatch_error
+                return
+
+            lib = ctypes.CDLL(str(dll_path))
+            lib.vulkan_init_varentropy.argtypes = [ctypes.c_char_p, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_int]
+            lib.vulkan_init_varentropy.restype = ctypes.c_int
+            lib.vulkan_dispatch_varentropy.argtypes = [
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.c_uint32,
+                ctypes.POINTER(ctypes.c_float),
+                ctypes.POINTER(ctypes.c_float),
+            ]
+            lib.vulkan_dispatch_varentropy.restype = ctypes.c_int
+            lib.vulkan_last_vk_result.argtypes = []
+            lib.vulkan_last_vk_result.restype = ctypes.c_int
+
+            name_buf = ctypes.create_string_buffer(256)
+            rc = int(lib.vulkan_init_varentropy(v_spv, len(v_spv), name_buf, 256))
+            if rc != 0:
+                vk_res = int(lib.vulkan_last_vk_result())
+                self.gpu_dispatch_error = f"vulkan_init_rc={rc},vk_res={vk_res}"
+                VulkanRadeonComputeEngine._cached_gpu_probe_error = self.gpu_dispatch_error
+                return
+
+            # Live smoke test dispatch of 16 logits to prove VkQueueSubmit succeeds physically
+            probe = np.linspace(-1.0, 1.0, 16, dtype=np.float32)
+            out_h = ctypes.c_float(0.0)
+            out_v = ctypes.c_float(0.0)
+            ptr = probe.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
+            d_rc = int(lib.vulkan_dispatch_varentropy(ptr, 16, ctypes.byref(out_h), ctypes.byref(out_v)))
+            if d_rc != 0:
+                vk_res = int(lib.vulkan_last_vk_result())
+                tag = "VK_ERROR_DEVICE_LOST" if vk_res == -4 else f"vk_res={vk_res}"
+                self.gpu_dispatch_error = f"vulkan_smoke_dispatch_rc={d_rc}({tag})"
+                VulkanRadeonComputeEngine._cached_gpu_probe_error = self.gpu_dispatch_error
+                return
+
+            self._vk_lib = lib
+            self.gpu_dispatch_live = True
+            self.gpu_dispatch_device = name_buf.value.decode("utf-8", errors="replace").strip()
+            VulkanRadeonComputeEngine._cached_vk_lib = lib
+            VulkanRadeonComputeEngine._cached_vk_ok = True
+            VulkanRadeonComputeEngine._cached_vk_device = self.gpu_dispatch_device
+            self.hw_info["gpu_model"] = self.gpu_dispatch_device or self.hw_info.get("gpu_model", "AMD Radeon")
+            self.hw_info["recommended_backend"] = "VULKAN_SPIRV_GPU_LIVE"
+        except Exception as exc:
+            self.gpu_dispatch_error = f"{type(exc).__name__}: {exc}"
+            VulkanRadeonComputeEngine._cached_gpu_probe_error = self.gpu_dispatch_error
 
     def parallel_varentropy(self, logits: np.ndarray, top_k: int = 512) -> Tuple[float, float, float]:
         """
         Calculates Entropy (H) and Varentropy (V) with microsecond latency.
-        Numerically stable FMA Log-Sum-Exp expansion, zero memory leak, pure AVX2 SIMD.
+        Dispatches SPIR-V Compute Shader on AMD Radeon GPU when live; falls back cleanly to AVX2 SIMD.
         """
         t0 = time.perf_counter_ns()
         n = logits.shape[0]
         if n > top_k:
             part_idx = np.argpartition(logits, -top_k)[-top_k:]
-            active_logits = logits[part_idx]
+            active_logits = np.ascontiguousarray(logits[part_idx], dtype=np.float32)
         else:
-            active_logits = logits
+            active_logits = np.ascontiguousarray(logits, dtype=np.float32)
 
-        # Numerically stable softmax with maximum subtraction
+        if self.gpu_dispatch_live and self._vk_lib is not None and not self.force_simd and active_logits.shape[0] > 0:
+            import ctypes
+            out_h = ctypes.c_float(0.0)
+            out_v = ctypes.c_float(0.0)
+            ptr = active_logits.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
+            rc = int(self._vk_lib.vulkan_dispatch_varentropy(ptr, int(active_logits.shape[0]), ctypes.byref(out_h), ctypes.byref(out_v)))
+            if rc == 0:
+                elapsed_us = (time.perf_counter_ns() - t0) / 1000.0
+                return float(out_h.value), float(out_v.value), elapsed_us
+
+        # Numerically stable softmax with maximum subtraction (AVX2/NumPy fallback)
         max_val = np.max(active_logits)
         z = active_logits - max_val
         exp_logits = np.exp(z)
@@ -255,7 +442,7 @@ class VulkanRadeonComputeEngine:
         momentum: float = 0.9,
         decay: float = 0.05
     ) -> Tuple[np.ndarray, float]:
-        """
+        r"""
         Vectorized Titans Memory update:
         W_{t+1} = (1 - decay) * W_t + (surprise * momentum) * (val - W_t @ key) \otimes key^T
         In-place outer product updates for zero-copy memory efficiency.
@@ -302,7 +489,7 @@ class VulkanRadeonComputeEngine:
         return energy, elapsed_us
 
     def get_diagnostics(self) -> Dict[str, Any]:
-        """Returns comprehensive diagnostic metadata for auditing."""
+        """Returns honest hardware & compute dispatch diagnostics for auditing."""
         return {
             "gpu_model": self.hw_info["gpu_model"],
             "gpu_vendor": self.hw_info["gpu_vendor"],
@@ -311,8 +498,23 @@ class VulkanRadeonComputeEngine:
             "vulkan_runtime_present": self.hw_info["vulkan_runtime_present"],
             "driver_status": self.hw_info["driver_status"],
             "spirv_pipeline_verified": self.is_spirv_ready,
+            "spirv_compute_dispatch_implemented": self.gpu_dispatch_live,
+            "compute_execution_backend": "VULKAN_SPIRV_GPU_LIVE" if self.gpu_dispatch_live else "CPU_SIMD_NUMPY",
             "active_backend": self.hw_info["recommended_backend"],
-            "cuda_required": False
+            "gpu_dispatch_error": self.gpu_dispatch_error or None,
+            "cuda_required": False,
+        }
+
+    def backend_capability(self) -> Dict[str, Any]:
+        diag = self.get_diagnostics()
+        return {
+            "module": "VulkanRadeonComputeEngine",
+            "mode": diag["compute_execution_backend"],
+            "active_backend": diag["active_backend"],
+            "spirv_probe_ready": diag["spirv_pipeline_verified"],
+            "gpu_dispatch_live": self.gpu_dispatch_live,
+            "gpu_model": diag["gpu_model"],
+            "gpu_dispatch_error": diag["gpu_dispatch_error"],
         }
 
 

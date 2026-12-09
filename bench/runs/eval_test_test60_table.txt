@@ -1,0 +1,8 @@
+=== GSM8K test n=60 tag=test60 K=8 ===
+M0 greedy CoT (baseline)                     27/60    45.0%  CI[33.1,57.5]  tok/q     163  +0  -0   p=1.0000
+M1 SC plain vote cot8                        35/60    58.3%  CI[45.7,69.9]  tok/q    1291  +11 -3   p=0.0574
+M2 SC plain vote cot16                       35/60    58.3%  CI[45.7,69.9]  tok/q    1291  +11 -3   p=0.0574
+P1 verified vote cot8 (StepVerifier)         35/60    58.3%  CI[45.7,69.9]  tok/q    1291  +11 -3   p=0.0574
+P2 PoT sieve+exec vote pot8                  17/60    28.3%  CI[18.5,40.8]  tok/q     165  +5  -15  p=0.0414
+P3 verified cot8+pot8                        34/60    56.7%  CI[44.1,68.4]  tok/q    1456  +10 -3   p=0.0923
+M3 control plain cot8+pot8                   35/60    58.3%  CI[45.7,69.9]  tok/q    1456  +11 -3   p=0.0574

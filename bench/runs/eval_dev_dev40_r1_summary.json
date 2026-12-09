@@ -1,0 +1,142 @@
+{
+  "header": "=== GSM8K dev n=40 tag=dev40_r1 K=11 ===",
+  "summary": {
+    "M0 greedy CoT (baseline)": {
+      "correct": 20,
+      "n": 40,
+      "acc": 0.5,
+      "ci95": [
+        0.35199278797099753,
+        0.6480072120290025
+      ],
+      "avg_tokens": 159.675,
+      "wins_vs_base": 0,
+      "losses_vs_base": 0,
+      "p_vs_base": 1.0
+    },
+    "M1 SC plain vote cot11": {
+      "correct": 29,
+      "n": 40,
+      "acc": 0.725,
+      "ci95": [
+        0.5716474916687543,
+        0.8389214656685691
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 10,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.01171875
+    },
+    "M2 SC plain vote cot22": {
+      "correct": 29,
+      "n": 40,
+      "acc": 0.725,
+      "ci95": [
+        0.5716474916687543,
+        0.8389214656685691
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 10,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.01171875
+    },
+    "P1 verified vote cot11 (StepVerifier)": {
+      "correct": 29,
+      "n": 40,
+      "acc": 0.725,
+      "ci95": [
+        0.5716474916687543,
+        0.8389214656685691
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 10,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.01171875
+    },
+    "P2 PoT sieve+exec vote pot11": {
+      "correct": 15,
+      "n": 40,
+      "acc": 0.375,
+      "ci95": [
+        0.24222773535791722,
+        0.529678399454681
+      ],
+      "avg_tokens": 166.25,
+      "wins_vs_base": 1,
+      "losses_vs_base": 6,
+      "p_vs_base": 0.125
+    },
+    "P3 verified cot11+pot11": {
+      "correct": 30,
+      "n": 40,
+      "acc": 0.75,
+      "ci95": [
+        0.5980574093302989,
+        0.8581303210445049
+      ],
+      "avg_tokens": 1878.85,
+      "wins_vs_base": 10,
+      "losses_vs_base": 0,
+      "p_vs_base": 0.001953125
+    },
+    "M3 control plain cot11+pot11": {
+      "correct": 25,
+      "n": 40,
+      "acc": 0.625,
+      "ci95": [
+        0.4703216005453191,
+        0.7577722646420829
+      ],
+      "avg_tokens": 1878.85,
+      "wins_vs_base": 6,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.125
+    },
+    "P_DC60 DeepConf top60 cot11": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 7,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0703125
+    },
+    "P_DC60V DeepConf+StepVer cot11": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 7,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0703125
+    },
+    "P_DCT DeepConf tail60+Ver cot11": {
+      "correct": 25,
+      "n": 40,
+      "acc": 0.625,
+      "ci95": [
+        0.4703216005453191,
+        0.7577722646420829
+      ],
+      "avg_tokens": 1712.6,
+      "wins_vs_base": 6,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.125
+    }
+  },
+  "weights": {
+    "pot_ok": 0.2,
+    "cot_clean": 1.15,
+    "cot_unchecked": 1.0,
+    "cot_failed": 0.15,
+    "repaired_clean": 1.0
+  }
+}

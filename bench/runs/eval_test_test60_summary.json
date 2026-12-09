@@ -1,0 +1,103 @@
+{
+  "header": "=== GSM8K test n=60 tag=test60 K=8 ===",
+  "summary": {
+    "M0 greedy CoT (baseline)": {
+      "correct": 27,
+      "n": 60,
+      "acc": 0.45,
+      "ci95": [
+        0.3309345385376083,
+        0.575082854510185
+      ],
+      "avg_tokens": 163.31666666666666,
+      "wins_vs_base": 0,
+      "losses_vs_base": 0,
+      "p_vs_base": 1.0
+    },
+    "M1 SC plain vote cot8": {
+      "correct": 35,
+      "n": 60,
+      "acc": 0.5833333333333334,
+      "ci95": [
+        0.4572785431323962,
+        0.6993591351212818
+      ],
+      "avg_tokens": 1291.05,
+      "wins_vs_base": 11,
+      "losses_vs_base": 3,
+      "p_vs_base": 0.057373046875
+    },
+    "M2 SC plain vote cot16": {
+      "correct": 35,
+      "n": 60,
+      "acc": 0.5833333333333334,
+      "ci95": [
+        0.4572785431323962,
+        0.6993591351212818
+      ],
+      "avg_tokens": 1291.05,
+      "wins_vs_base": 11,
+      "losses_vs_base": 3,
+      "p_vs_base": 0.057373046875
+    },
+    "P1 verified vote cot8 (StepVerifier)": {
+      "correct": 35,
+      "n": 60,
+      "acc": 0.5833333333333334,
+      "ci95": [
+        0.4572785431323962,
+        0.6993591351212818
+      ],
+      "avg_tokens": 1291.05,
+      "wins_vs_base": 11,
+      "losses_vs_base": 3,
+      "p_vs_base": 0.057373046875
+    },
+    "P2 PoT sieve+exec vote pot8": {
+      "correct": 17,
+      "n": 60,
+      "acc": 0.2833333333333333,
+      "ci95": [
+        0.1850667860430859,
+        0.4076752504973517
+      ],
+      "avg_tokens": 165.16666666666666,
+      "wins_vs_base": 5,
+      "losses_vs_base": 15,
+      "p_vs_base": 0.04138946533203125
+    },
+    "P3 verified cot8+pot8": {
+      "correct": 34,
+      "n": 60,
+      "acc": 0.5666666666666667,
+      "ci95": [
+        0.4410321465469486,
+        0.6842779960559936
+      ],
+      "avg_tokens": 1456.2166666666667,
+      "wins_vs_base": 10,
+      "losses_vs_base": 3,
+      "p_vs_base": 0.09228515625
+    },
+    "M3 control plain cot8+pot8": {
+      "correct": 35,
+      "n": 60,
+      "acc": 0.5833333333333334,
+      "ci95": [
+        0.4572785431323962,
+        0.6993591351212818
+      ],
+      "avg_tokens": 1456.2166666666667,
+      "wins_vs_base": 11,
+      "losses_vs_base": 3,
+      "p_vs_base": 0.057373046875
+    }
+  },
+  "weights": {
+    "pot_ok": 0.2,
+    "cot_clean": 1.15,
+    "cot_unchecked": 1.0,
+    "cot_failed": 0.15,
+    "repaired_clean": 1.0
+  }
+}

@@ -10,6 +10,6 @@
 | `GAP-04` | Geometric Logic & Invariance | **CLOSED**: Integrated `HomotopyManifoldEngine` (Voevodsky HoTT) | Riemannian curvature singularities | RESOLVED (Gear 20) | DONE |
 | `GAP-05` | Thermodynamic Conservation | **CLOSED**: Integrated `AdiabaticReversibleMemory` (Landauer Limits) | Zero-entropy hypothesis recovery | RESOLVED (Gear 21) | DONE |
 | `GAP-06` | Zero-CUDA GPU Compute Acceleration | **CLOSED**: Integrated `VulkanRadeonComputeEngine` (Vulkan SPIR-V / AVX2 SIMD) | AMD Polaris 20 native pipeline | RESOLVED (Gear 22) | DONE |
-| `GAP-07` | E-Graph Equivalence Saturation | Symbolic rewriting uses AST comparison | Equality Saturation (E-graphs) via `egglog` | OPEN / CANDIDATE | HIGH |
-| `GAP-08` | Speculative Verification Pipeline | Tree search is sequential/threaded | KV-Cache Radix Tree speculative branching (SGLang/EAGLE) | OPEN / CANDIDATE | MEDIUM |
-| `GAP-09` | Cryptographic Merkle Trajectory Store | Local receipts ledger in `TEST_RECEIPTS/` | Decentralized Merkle Patricia Trie verification ledger | OPEN / CANDIDATE | MEDIUM |
+| `GAP-07` | E-Graph Equivalence Saturation | **CLOSED**: Integrated `EgglogEqSatEngine` (`egraphs-good/egglog 14.0.0`, Py 3.13 bridge) | Equality Saturation (E-graphs) via `egglog` | RESOLVED (SOTA v10) | DONE |
+| `GAP-08` | Speculative Verification Pipeline | **CLOSED**: Parallel branch evaluation in `SymbolicMCTS` + thread-safe Z3 `Context()` isolation + LRU verification caches | KV-Cache Radix Tree speculative branching (SGLang/EAGLE) | RESOLVED (SOTA v11) | DONE |
+| `GAP-09` | Cryptographic Merkle Trajectory Store | **CLOSED**: Atomic SHA-256 Merkle Tree + inclusion proofs + O(1) inverted indexes in `TrajectoryMemory` | Decentralized Merkle Patricia Trie verification ledger | RESOLVED (SOTA v11) | DONE |

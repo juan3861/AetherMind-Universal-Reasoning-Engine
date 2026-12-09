@@ -1,0 +1,60 @@
+{"idx": 1097, "gold": "480", "ans": "480", "ok": true, "tokens": 5572, "latency_s": 131.1, "tally": {"480": 4.3}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 1209, "gold": "29", "ans": "29", "ok": true, "tokens": 2382, "latency_s": 59.95, "tally": {"29": 6.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 704, "gold": "50", "ans": "50", "ok": true, "tokens": 3191, "latency_s": 78.5, "tally": {"50": 6.75}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 651, "gold": "2100", "ans": "1400", "ok": false, "tokens": 5623, "latency_s": 141.95, "tally": {"1400": 1.15, "1050": 1.15, "2100": 1.15, "2": 1.0, "800": 1.0}, "trace": ["sampled cot=6 pot=0 completed=3"]}
+{"idx": 640, "gold": "43500", "ans": "43500", "ok": true, "tokens": 5245, "latency_s": 134.56, "tally": {"43500": 3.0, "42500": 1.0}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 203, "gold": "31", "ans": "31", "ok": true, "tokens": 4535, "latency_s": 120.04, "tally": {"31": 4.3}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 120, "gold": "240", "ans": "240", "ok": true, "tokens": 2325, "latency_s": 57.11, "tally": {"240": 5.0, "3120": 1.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 447, "gold": "5", "ans": "5", "ok": true, "tokens": 3232, "latency_s": 82.57, "tally": {"5": 6.75}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 44, "gold": "20", "ans": "20", "ok": true, "tokens": 4686, "latency_s": 119.28, "tally": {"20": 2.0, "30": 1.0}, "trace": ["sampled cot=6 pot=0 completed=3"]}
+{"idx": 1043, "gold": "130000", "ans": "130000", "ok": true, "tokens": 3703, "latency_s": 92.71, "tally": {"130000": 4.3, "130": 1.15, "5000": 1.0}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 544, "gold": "80", "ans": "80", "ok": true, "tokens": 2554, "latency_s": 65.03, "tally": {"80": 6.15}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 40, "gold": "8", "ans": "8", "ok": true, "tokens": 3995, "latency_s": 95.07, "tally": {"8": 6.75}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 122, "gold": "48", "ans": "29", "ok": false, "tokens": 9917, "latency_s": 384.99, "tally": {"29": 1.15, "33": 0.15}, "trace": ["sampled cot=6 pot=0 completed=0", "escalated max_tokens=1792 completed=2"]}
+{"idx": 1272, "gold": "296", "ans": "296", "ok": true, "tokens": 3238, "latency_s": 78.04, "tally": {"296": 5.15, "396": 0.15}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 391, "gold": "15", "ans": "15", "ok": true, "tokens": 3983, "latency_s": 102.75, "tally": {"15": 5.15}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 47, "gold": "800", "ans": "800", "ok": true, "tokens": 5503, "latency_s": 129.23, "tally": {"800": 3.3, "3": 1.15}, "trace": ["sampled cot=6 pot=0 completed=3"]}
+{"idx": 45, "gold": "104", "ans": "104", "ok": true, "tokens": 4570, "latency_s": 112.59, "tally": {"104": 5.45, "44": 1.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1044, "gold": "1", "ans": "1", "ok": true, "tokens": 2498, "latency_s": 59.69, "tally": {"1": 5.3, "4": 1.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 446, "gold": "2", "ans": "2", "ok": true, "tokens": 3812, "latency_s": 98.81, "tally": {"2": 5.45, "25": 1.0}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 426, "gold": "11", "ans": "11", "ok": true, "tokens": 3730, "latency_s": 95.0, "tally": {"11": 5.6}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 219, "gold": "54", "ans": "54", "ok": true, "tokens": 5487, "latency_s": 131.31, "tally": {"54": 3.15, "20": 1.15}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 950, "gold": "5", "ans": "5", "ok": true, "tokens": 5344, "latency_s": 125.84, "tally": {"5": 5.0, "2": 1.0}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 1291, "gold": "27", "ans": "27", "ok": true, "tokens": 2220, "latency_s": 54.44, "tally": {"27": 6.75}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1131, "gold": "96", "ans": "96", "ok": true, "tokens": 4604, "latency_s": 116.03, "tally": {"96": 4.3}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 237, "gold": "90", "ans": "90", "ok": true, "tokens": 2053, "latency_s": 52.06, "tally": {"90": 6.9}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 952, "gold": "360", "ans": "480", "ok": false, "tokens": 5270, "latency_s": 126.79, "tally": {"480": 2.15, "360": 1.15, "1560": 1.0}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 587, "gold": "30", "ans": "30", "ok": true, "tokens": 8793, "latency_s": 354.08, "tally": {"30": 2.3, "45": 1.15, "1": 1.15}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=3"]}
+{"idx": 838, "gold": "15", "ans": "15", "ok": true, "tokens": 3033, "latency_s": 76.4, "tally": {"15": 6.9}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1014, "gold": "3", "ans": "3", "ok": true, "tokens": 5174, "latency_s": 123.94, "tally": {"3": 6.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 486, "gold": "6", "ans": "6", "ok": true, "tokens": 2493, "latency_s": 62.84, "tally": {"6": 6.3}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1271, "gold": "43", "ans": "43", "ok": true, "tokens": 4535, "latency_s": 112.88, "tally": {"43": 3.3, "189": 1.15}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 1305, "gold": "2325", "ans": "2325", "ok": true, "tokens": 4999, "latency_s": 120.8, "tally": {"2325": 2.3, "2315": 1.0, "750": 0.15}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 368, "gold": "18", "ans": "10", "ok": false, "tokens": 9432, "latency_s": 372.36, "tally": {"10": 4.45}, "trace": ["sampled cot=6 pot=0 completed=1", "escalated max_tokens=1792 completed=4"]}
+{"idx": 1091, "gold": "1000", "ans": "1000", "ok": true, "tokens": 2285, "latency_s": 55.43, "tally": {"1000": 6.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 680, "gold": "20", "ans": "20", "ok": true, "tokens": 3033, "latency_s": 75.45, "tally": {"20": 4.3, "60": 2.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 351, "gold": "10", "ans": "10", "ok": true, "tokens": 2262, "latency_s": 53.25, "tally": {"10": 6.0}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 667, "gold": "53", "ans": "53", "ok": true, "tokens": 2610, "latency_s": 66.72, "tally": {"53": 6.15}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 231, "gold": "50", "ans": "50", "ok": true, "tokens": 3493, "latency_s": 86.74, "tally": {"50": 5.15}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 687, "gold": "13", "ans": "13", "ok": true, "tokens": 10223, "latency_s": 390.61, "tally": {"13": 2.0}, "trace": ["sampled cot=6 pot=0 completed=0", "escalated max_tokens=1792 completed=2"]}
+{"idx": 999, "gold": "25", "ans": "25", "ok": true, "tokens": 9381, "latency_s": 366.12, "tally": {"25": 1.0, "50": 1.0}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=2"]}
+{"idx": 681, "gold": "298", "ans": "237", "ok": false, "tokens": 7700, "latency_s": 339.68, "tally": {"237": 4.45, "298": 1.15, "5": 1.0}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=5"]}
+{"idx": 283, "gold": "68", "ans": "68", "ok": true, "tokens": 8627, "latency_s": 352.55, "tally": {"68": 3.45}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=3"]}
+{"idx": 271, "gold": "20", "ans": "20", "ok": true, "tokens": 2777, "latency_s": 72.04, "tally": {"20": 6.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 829, "gold": "14000", "ans": "50000", "ok": false, "tokens": 9404, "latency_s": 385.33, "tally": {"50000": 2.15}, "trace": ["sampled cot=6 pot=0 completed=0", "escalated max_tokens=1792 completed=2"]}
+{"idx": 1149, "gold": "93", "ans": "93", "ok": true, "tokens": 3045, "latency_s": 75.31, "tally": {"93": 6.3}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 752, "gold": "240", "ans": "300", "ok": false, "tokens": 2981, "latency_s": 76.77, "tally": {"300": 5.15}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 1170, "gold": "2", "ans": "2", "ok": true, "tokens": 6848, "latency_s": 309.81, "tally": {"2": 4.45, "3": 1.15}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=5"]}
+{"idx": 992, "gold": "52", "ans": "52", "ok": true, "tokens": 4208, "latency_s": 107.53, "tally": {"52": 2.0, "8": 1.15, "56": 1.0, "60": 1.0}, "trace": ["sampled cot=6 pot=0 completed=5"]}
+{"idx": 737, "gold": "2", "ans": "2", "ok": true, "tokens": 3068, "latency_s": 75.56, "tally": {"2": 6.6}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1089, "gold": "32", "ans": "32", "ok": true, "tokens": 6365, "latency_s": 306.73, "tally": {"32": 4.3, "3": 1.15, "24": 1.0}, "trace": ["sampled cot=6 pot=0 completed=2", "escalated max_tokens=1792 completed=5"]}
+{"idx": 282, "gold": "195", "ans": "195", "ok": true, "tokens": 5400, "latency_s": 136.47, "tally": {"195": 3.3, "135": 1.0}, "trace": ["sampled cot=6 pot=0 completed=4"]}
+{"idx": 960, "gold": "11", "ans": null, "ok": false, "tokens": 10524, "latency_s": 394.85, "tally": {}, "trace": ["sampled cot=6 pot=0 completed=0", "escalated max_tokens=1792 completed=0"]}
+{"idx": 157, "gold": "80", "ans": "34", "ok": false, "tokens": 10704, "latency_s": 397.49, "tally": {"34": 1.15}, "trace": ["sampled cot=6 pot=0 completed=0", "escalated max_tokens=1792 completed=0"]}
+{"idx": 543, "gold": "6", "ans": "6", "ok": true, "tokens": 3264, "latency_s": 81.06, "tally": {"6": 6.6}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1178, "gold": "17", "ans": "17", "ok": true, "tokens": 2696, "latency_s": 64.95, "tally": {"17": 6.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 288, "gold": "3", "ans": "3", "ok": true, "tokens": 2852, "latency_s": 67.51, "tally": {"3": 6.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1003, "gold": "480", "ans": "3060", "ok": false, "tokens": 5381, "latency_s": 128.63, "tally": {"3060": 1.15, "4200": 1.15, "3000": 1.15}, "trace": ["sampled cot=6 pot=0 completed=3"]}
+{"idx": 305, "gold": "4", "ans": "4", "ok": true, "tokens": 2326, "latency_s": 53.99, "tally": {"4": 5.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 1117, "gold": "9", "ans": "9", "ok": true, "tokens": 3233, "latency_s": 79.96, "tally": {"9": 6.45}, "trace": ["sampled cot=6 pot=0 completed=6"]}
+{"idx": 934, "gold": "410", "ans": "410", "ok": true, "tokens": 3907, "latency_s": 95.09, "tally": {"410": 6.9}, "trace": ["sampled cot=6 pot=0 completed=6"]}

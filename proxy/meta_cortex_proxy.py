@@ -3,6 +3,8 @@ Meta-Cortex OpenAI-Compatible Reverse Proxy (OptiLLM & Meta-Cognitive Harness)
 2077 Pluggable Interceptor for Cline, Roo Code, Codex, and Local LLM Backends
 """
 
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import time
 import uuid
 import json
@@ -56,7 +58,12 @@ class MetaCortexProxy:
         upstream_api_key: Optional[str] = None,
         enable_hippocampus: bool = True,
         enable_z3_verification: bool = True,
+        reasoning_backend: str = "verified_sampling",
+        sampler_cfg: Optional[Dict[str, Any]] = None,
     ):
+        # "verified_sampling" = real LLM-in-the-loop path; "legacy" = old SMT-only demo path
+        self.reasoning_backend = reasoning_backend
+        self.sampler_cfg = sampler_cfg or {"n_cot": 6, "n_pot": 0, "repair_rounds": 0, "use_re2": True, "enable_thinking": True}
         self.upstream_url = upstream_url.rstrip("/")
         self.upstream_api_key = upstream_api_key
         self.gear = UniversalReasoningGear()
@@ -173,23 +180,64 @@ class MetaCortexProxy:
         )
 
     def _classify_reasoning_need(self, prompt: str, force_mode: Optional[bool]) -> bool:
-        """Determines if the request requires deliberative MCTS / Z3 reasoning."""
+        """Determines if the request requires deliberative MCTS / Z3 / VerifiedSampling reasoning."""
         if force_mode is not None:
             return force_mode
 
+        import re
         reasoning_keywords = [
             "prove", "provar", "derive", "resolver", "solve", "math", "constraint", "restrição",
-            "contradiction", "por que", "why", "debug", "refute", "analise", "verify", "lógica"
+            "contradiction", "por que", "why", "debug", "refute", "analise", "verify", "lógica",
+            "how many", "how much", "what is the", "calculate", "total", "quantos", "quanto",
         ]
         prompt_lower = prompt.lower()
+        num_count = len(re.findall(r"\b\d+(?:\.\d+)?\b", prompt))
+        if num_count >= 2 and ("?" in prompt or any(kw in prompt_lower for kw in reasoning_keywords)):
+            return True
         return any(kw in prompt_lower for kw in reasoning_keywords) or len(prompt) > 200
 
     def _extract_key_entities(self, text: str) -> List[str]:
         words = text.split()
         return [w.strip(".,;:?!'\"()") for w in words if len(w) > 3][:5]
 
+    async def _verified_sampling_pipeline(self, prompt: str, memory_context: str):
+        """Real deliberative path: samples the upstream LLM, verifies every candidate with exact
+        arithmetic / AST-sieved execution, repairs with verifier feedback and votes (reasoning/)."""
+        import asyncio
+        from reasoning.llm import LLM
+        from reasoning.verified_sampler import VerifiedSampler
+        from core.contracts import ProofCertificate
+
+        question = prompt + (f"\n{memory_context}" if memory_context else "")
+        engine = VerifiedSampler(LLM(base_url=self.upstream_url, enable_thinking=bool(self.sampler_cfg.get("enable_thinking", True))), **self.sampler_cfg)
+        t0 = time.perf_counter()
+        try:
+            out = await asyncio.to_thread(engine.solve, question)
+        except Exception:  # upstream unreachable -> caller uses the legacy certified path
+            return None
+        ans = out["answer"]
+        if ans is None:
+            return None  # caller falls back to a plain forward
+        shown = str(int(ans)) if ans.denominator == 1 else f"{float(ans):g}"
+        best = next((c for c in out["candidates"] if c.answer == ans and c.kind != "pot"), None)
+        body = best.text.strip() if best else ""
+        text = (body if body else "") + (f"\n\nAnswer: {shown}" if "Answer:" not in body else "")
+        n_clean = sum(1 for c in out["candidates"] if c.answer == ans and c.weight >= 1.0)
+        cert = ProofCertificate(
+            status="VERIFIED_VOTE" if n_clean else "UNVERIFIED_VOTE",
+            solver_backend="EXACT_ARITH+AST_SANDBOX",
+            is_sound=bool(n_clean),
+            derivation_trace=[f"tally={out['tally']}", *out["trace"]],
+            verification_duration_ms=(time.perf_counter() - t0) * 1000.0,
+        )
+        return text, f"verified_sampling tally={out['tally']}", cert
+
     async def _deliberative_reasoning_pipeline(self, prompt: str, memory_context: str):
         """Executes deliberative reasoning with Z3 SMT and TextGrad iterative optimization."""
+        if self.reasoning_backend == "verified_sampling":
+            res = await self._verified_sampling_pipeline(prompt, memory_context)
+            if res is not None:
+                return res
         # 1. Check thermodynamic varentropy of prompt complexity
         word_lengths = [float(len(w)) for w in prompt.split()]
         priors = [wl / sum(word_lengths) for wl in word_lengths] if word_lengths else [1.0]
@@ -258,17 +306,19 @@ class MetaCortexProxy:
         if self.upstream_api_key:
             headers["Authorization"] = f"Bearer {self.upstream_api_key}"
 
-        payload = req.model_dump(exclude={"force_reasoning_mode"})
+        payload = req.model_dump(exclude={"force_reasoning_mode"}, exclude_none=True)
+        payload.setdefault("chat_template_kwargs", {"enable_thinking": False})
         if memory_context and payload.get("messages"):
             payload["messages"][0]["content"] += f"\n{memory_context}"
 
         try:
-            async with httpx.AsyncClient(timeout=60.0) as client:
+            async with httpx.AsyncClient(timeout=120.0) as client:
                 res = await client.post(f"{self.upstream_url}/chat/completions", json=payload, headers=headers)
                 if res.status_code == 200:
                     data = res.json()
-                    content = data["choices"][0]["message"]["content"]
-                    return content, None
+                    content = data["choices"][0]["message"].get("content") or ""
+                    if content:
+                        return content, None
         except Exception:
             pass
 

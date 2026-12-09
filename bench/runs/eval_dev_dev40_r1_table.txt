@@ -1,0 +1,11 @@
+=== GSM8K dev n=40 tag=dev40_r1 K=11 ===
+M0 greedy CoT (baseline)                     20/40    50.0%  CI[35.2,64.8]  tok/q     160  +0  -0   p=1.0000
+M1 SC plain vote cot11                       29/40    72.5%  CI[57.2,83.9]  tok/q    1713  +10 -1   p=0.0117
+M2 SC plain vote cot22                       29/40    72.5%  CI[57.2,83.9]  tok/q    1713  +10 -1   p=0.0117
+P1 verified vote cot11 (StepVerifier)        29/40    72.5%  CI[57.2,83.9]  tok/q    1713  +10 -1   p=0.0117
+P2 PoT sieve+exec vote pot11                 15/40    37.5%  CI[24.2,53.0]  tok/q     166  +1  -6   p=0.1250
+P3 verified cot11+pot11                      30/40    75.0%  CI[59.8,85.8]  tok/q    1879  +10 -0   p=0.0020
+M3 control plain cot11+pot11                 25/40    62.5%  CI[47.0,75.8]  tok/q    1879  +6  -1   p=0.1250
+P_DC60 DeepConf top60 cot11                  26/40    65.0%  CI[49.5,77.9]  tok/q    1713  +7  -1   p=0.0703
+P_DC60V DeepConf+StepVer cot11               26/40    65.0%  CI[49.5,77.9]  tok/q    1713  +7  -1   p=0.0703
+P_DCT DeepConf tail60+Ver cot11              25/40    62.5%  CI[47.0,75.8]  tok/q    1713  +6  -1   p=0.1250

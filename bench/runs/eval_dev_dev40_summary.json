@@ -1,0 +1,129 @@
+{
+  "header": "=== GSM8K dev n=40 tag=dev40 K=8 ===",
+  "summary": {
+    "M0 greedy CoT (baseline)": {
+      "correct": 20,
+      "n": 40,
+      "acc": 0.5,
+      "ci95": [
+        0.35199278797099753,
+        0.6480072120290025
+      ],
+      "avg_tokens": 155.4,
+      "wins_vs_base": 0,
+      "losses_vs_base": 0,
+      "p_vs_base": 1.0
+    },
+    "M1 SC plain vote cot8": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1344.275,
+      "wins_vs_base": 7,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0703125
+    },
+    "M2 SC plain vote cot16": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1344.275,
+      "wins_vs_base": 7,
+      "losses_vs_base": 1,
+      "p_vs_base": 0.0703125
+    },
+    "P1 verified vote cot8 (StepVerifier)": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1344.275,
+      "wins_vs_base": 8,
+      "losses_vs_base": 2,
+      "p_vs_base": 0.109375
+    },
+    "P2 PoT sieve+exec vote pot8": {
+      "correct": 13,
+      "n": 40,
+      "acc": 0.325,
+      "ci95": [
+        0.20084316962661727,
+        0.4798254191110202
+      ],
+      "avg_tokens": 308.975,
+      "wins_vs_base": 1,
+      "losses_vs_base": 8,
+      "p_vs_base": 0.0390625
+    },
+    "P3 verified cot8+pot8": {
+      "correct": 25,
+      "n": 40,
+      "acc": 0.625,
+      "ci95": [
+        0.4703216005453191,
+        0.7577722646420829
+      ],
+      "avg_tokens": 1653.25,
+      "wins_vs_base": 7,
+      "losses_vs_base": 2,
+      "p_vs_base": 0.1796875
+    },
+    "M3 control plain cot8+pot8": {
+      "correct": 20,
+      "n": 40,
+      "acc": 0.5,
+      "ci95": [
+        0.35199278797099753,
+        0.6480072120290025
+      ],
+      "avg_tokens": 1653.25,
+      "wins_vs_base": 3,
+      "losses_vs_base": 3,
+      "p_vs_base": 1.0
+    },
+    "P4 verified cot8 + repair": {
+      "correct": 26,
+      "n": 40,
+      "acc": 0.65,
+      "ci95": [
+        0.4950559699353738,
+        0.7786566682895085
+      ],
+      "avg_tokens": 1517.6,
+      "wins_vs_base": 8,
+      "losses_vs_base": 2,
+      "p_vs_base": 0.109375
+    },
+    "P5 verified cot8+pot8 + repair": {
+      "correct": 25,
+      "n": 40,
+      "acc": 0.625,
+      "ci95": [
+        0.4703216005453191,
+        0.7577722646420829
+      ],
+      "avg_tokens": 1826.575,
+      "wins_vs_base": 7,
+      "losses_vs_base": 2,
+      "p_vs_base": 0.1796875
+    }
+  },
+  "weights": {
+    "pot_ok": 0.2,
+    "cot_clean": 1.15,
+    "cot_unchecked": 1.0,
+    "cot_failed": 0.15,
+    "repaired_clean": 1.0
+  }
+}

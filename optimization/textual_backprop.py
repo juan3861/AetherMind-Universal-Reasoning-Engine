@@ -66,6 +66,32 @@ class TextualOptimizer:
         fixes = "\n".join([f"- Fix: {g}" for g in gradients])
         return f"{current_text}\n[Self-Correction Applied]:\n{fixes}"
 
+    @staticmethod
+    def build_tgd_repair_messages(question: str, candidate_text: str, verifier_failures: List[str],
+                                  system_prompt: str) -> List[Dict[str, str]]:
+        """
+        TextGrad (zou-group/textgrad) natural-language gradient repair prompt:
+        Wraps exact StepVerifier arithmetic/algebraic errors inside <FEEDBACK> tags
+        and asks the model to produce a corrected derivation.
+        """
+        feedback_block = "\n".join(f"- {f}" for f in verifier_failures[:5])
+        return [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": question},
+            {"role": "assistant", "content": candidate_text},
+            {
+                "role": "user",
+                "content": (
+                    "<FEEDBACK>\n"
+                    "An exact symbolic verifier found arithmetic/algebraic errors in your derivation:\n"
+                    f"{feedback_block}\n"
+                    "</FEEDBACK>\n"
+                    "Improve your solution by fixing the steps listed in <FEEDBACK>. "
+                    "Write each corrected step clearly as 'a op b = c' and end with 'Answer: <number>'."
+                ),
+            },
+        ]
+
 
 class ComputationalTextGraph:
     """

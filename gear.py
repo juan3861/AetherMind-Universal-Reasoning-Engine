@@ -324,3 +324,57 @@ class UniversalReasoningGear:
     def _default_candidate_generator(self, current_node: HypothesisNode, problem: ProblemIR) -> List[HypothesisNode]:
         """Simple baseline generator when external LLM/policy is not attached."""
         return []
+
+    def gear_capabilities(self) -> Dict[str, Any]:
+        """Aggregates honest runtime capability reports from every URE subsystem."""
+        def _cap_or(obj: Any, fallback: Dict[str, Any]) -> Dict[str, Any]:
+            fn = getattr(obj, "backend_capability", None)
+            if callable(fn):
+                try:
+                    return dict(fn())
+                except Exception as exc:
+                    return {"error": f"{type(exc).__name__}: {exc}", **fallback}
+            return fallback
+
+        return {
+            "unsat_core_z3": {"module": "UnsatCoreSolver", "mode": "native_z3", "available": True},
+            "cpsat_ortools": {
+                "module": "CPSATSolverEngine",
+                "mode": "native_ortools" if getattr(self.cpsat, "has_native", False) else "fallback_python",
+                "has_native": bool(getattr(self.cpsat, "has_native", False)),
+            },
+            "lean4_prover": _cap_or(self.lean4, {
+                "module": "Lean4TheoremProver",
+                "mode": "native_lean4" if getattr(self.lean4, "has_lean", False) else "lean_binary_missing",
+                "has_lean": bool(getattr(self.lean4, "has_lean", False)),
+            }),
+            "zenoh_wire": _cap_or(self.zenoh_wire, {"module": "ZenohReasoningWire", "mode": "unknown"}),
+            "jepa_predictor": _cap_or(self.jepa, {"module": "JEPALatentPredictor", "mode": "unknown"}),
+            "vulkan_radeon": _cap_or(self.vulkan_radeon, {"module": "VulkanRadeonComputeEngine", "mode": "CPU_SIMD_NUMPY"}),
+            "hippocampus": _cap_or(self.hippocampus, {
+                "module": "HippocampalGraphMemory",
+                "mode": "sparse_csr_numpy",
+                "nodes": len(getattr(self.hippocampus, "nodes", ())),
+            }),
+            "titans_ttt": {
+                "module": "TitansTTTMemory",
+                "mode": "numpy_fast_weights",
+                "dim": getattr(self.titans_ttt, "dim", None),
+            },
+            "datalog": {"module": "DifferentiableDatalogEngine", "mode": "native_python_semiring"},
+            "dual_smt_z3_cvc5": self._safe_cap("verifier.dual_smt_cross_checker", "DualSMTCrossChecker"),
+            "egglog_eqsat": self._safe_cap("solvers.egglog_eqsat_engine", "EgglogEqSatEngine", instantiate=True),
+            "industrial_or": self._safe_cap("solvers.industrial_or_solvers", "IndustrialORSolvers"),
+            "dowhy_causal": self._safe_cap("causal.dowhy_causal_engine", "DoWhyCausalEngine"),
+        }
+
+    @staticmethod
+    def _safe_cap(mod_name: str, cls_name: str, instantiate: bool = False) -> Dict[str, Any]:
+        try:
+            mod = __import__(mod_name, fromlist=[cls_name])
+            cls_or_obj = getattr(mod, cls_name)
+            if instantiate:
+                cls_or_obj = cls_or_obj()
+            return dict(cls_or_obj.backend_capability())
+        except Exception as exc:
+            return {"module": cls_name, "mode": "unavailable", "error": f"{type(exc).__name__}: {exc}"}

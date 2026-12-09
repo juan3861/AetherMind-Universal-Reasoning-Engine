@@ -112,3 +112,32 @@ class GenerativeProcessRewardModel:
         cert.certificate_id = f"cert_traj_{hasher.hexdigest()[:16]}"
 
         return cert
+
+    def audit_cot_trace(self, text: str) -> ProofCertificate:
+        """
+        Step-level symbolic process reward audit (ThinkBooster / Math-Verify / StepVerifier):
+        Checks every numeric and linear algebraic equality, derivation grounding, and loop status.
+        """
+        from reasoning.verifiers import extract_answer, verify_steps
+        start = time.perf_counter()
+        ans = extract_answer(text)
+        rep = verify_steps(text)
+        grounded = rep.is_grounded(ans)
+        duration_ms = round((time.perf_counter() - start) * 1000.0, 3)
+        trace = [
+            f"verified_steps={rep.verified} failed_steps={rep.failed}",
+            f"answer={ans} grounded={grounded} repetition_loop={rep.has_repetition_loop}",
+            *rep.failures[:4],
+        ]
+        is_sound = rep.failed == 0 and not rep.has_repetition_loop and rep.has_explicit_answer
+        status = "PROVED" if (is_sound and rep.verified > 0 and grounded) else ("CONSISTENT" if is_sound else "DISPROVED")
+        hasher = hashlib.sha256(json.dumps(trace, sort_keys=True).encode("utf-8"))
+        return ProofCertificate(
+            certificate_id=f"prm_{hasher.hexdigest()[:16]}",
+            status=status,
+            solver_backend="SYMBOLIC_LINEAR+EXACT_ARITH",
+            is_sound=is_sound,
+            unsat_core=rep.failures if rep.failed > 0 else [],
+            derivation_trace=trace,
+            verification_duration_ms=duration_ms,
+        )

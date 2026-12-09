@@ -3,6 +3,8 @@ Thermodynamic Phase-Space Engine (Shannon Entropy & Varentropy)
 2077 Inference-Time Compute Scaling & Dynamic Deliberation
 """
 
+import os
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import math
 from typing import List, Tuple, Sequence, Optional
 import numpy as np

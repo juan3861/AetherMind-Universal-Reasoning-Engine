@@ -31,6 +31,14 @@ def main():
     p_diag = subparsers.add_parser("diagnose", help="Abductive diagnosis of observed effects")
     p_diag.add_argument("--file", type=str, required=True, help="JSON file containing diagnosis configuration")
 
+    # Command: capabilities
+    subparsers.add_parser("capabilities", help="Report honest capability status for all URE subsystems")
+
+    # Command: repo-optimize
+    p_repo = subparsers.add_parser("repo-optimize", help="Optimize/patch a multi-file repository snapshot")
+    p_repo.add_argument("--dir", required=True, help="Directory of files to snapshot")
+    p_repo.add_argument("--pytest-cmd", default="python -m pytest -q", help="Test command inside repo")
+
     args = parser.parse_args()
     gear = UniversalReasoningGear()
 
@@ -59,6 +67,23 @@ def main():
             candidate_causes=data.get("candidate_causes", []),
         )
         print(json.dumps(env.model_dump(), indent=2))
+
+    elif args.command == "capabilities":
+        print(json.dumps(gear.gear_capabilities(), indent=2, ensure_ascii=False))
+
+    elif args.command == "repo-optimize":
+        from pathlib import Path
+        from reasoning_api import ReasoningModule
+
+        root = Path(args.dir)
+        files = {
+            str(p.relative_to(root)).replace("\\", "/"): p.read_text(encoding="utf-8", errors="replace")
+            for p in root.rglob("*.py")
+            if "__pycache__" not in str(p)
+        }
+        mod = ReasoningModule()
+        res = mod.optimize(files=files, pytest_cmd=args.pytest_cmd)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
 
     else:
         parser.print_help()

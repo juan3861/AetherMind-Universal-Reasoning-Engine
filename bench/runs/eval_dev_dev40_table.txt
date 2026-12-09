@@ -1,0 +1,10 @@
+=== GSM8K dev n=40 tag=dev40 K=8 ===
+M0 greedy CoT (baseline)                     20/40    50.0%  CI[35.2,64.8]  tok/q     155  +0  -0   p=1.0000
+M1 SC plain vote cot8                        26/40    65.0%  CI[49.5,77.9]  tok/q    1344  +7  -1   p=0.0703
+M2 SC plain vote cot16                       26/40    65.0%  CI[49.5,77.9]  tok/q    1344  +7  -1   p=0.0703
+P1 verified vote cot8 (StepVerifier)         26/40    65.0%  CI[49.5,77.9]  tok/q    1344  +8  -2   p=0.1094
+P2 PoT sieve+exec vote pot8                  13/40    32.5%  CI[20.1,48.0]  tok/q     309  +1  -8   p=0.0391
+P3 verified cot8+pot8                        25/40    62.5%  CI[47.0,75.8]  tok/q    1653  +7  -2   p=0.1797
+M3 control plain cot8+pot8                   20/40    50.0%  CI[35.2,64.8]  tok/q    1653  +3  -3   p=1.0000
+P4 verified cot8 + repair                    26/40    65.0%  CI[49.5,77.9]  tok/q    1518  +8  -2   p=0.1094
+P5 verified cot8+pot8 + repair               25/40    62.5%  CI[47.0,75.8]  tok/q    1827  +7  -2   p=0.1797

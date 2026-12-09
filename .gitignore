@@ -3,3 +3,12 @@ __pycache__/
 *.pyo
 *.pyd
 .pytest_cache/
+*.egg-info/
+.scratch/
+external_component_candidates/_clones/
+*.dll
+*.obj
+*.exe
+*.pdb
+*.log
+*.tmp
